@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-  Install dx-fe-devkit into ~/.cursor/plugins/local for local testing.
+  Install fe-devkit into ~/.cursor/plugins/local for local testing.
 
 .NOTES
   Official Cursor docs (Test plugins locally): put a real directory under
@@ -12,9 +12,9 @@
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$pluginRoot = Join-Path $repoRoot "plugins\dx-fe-devkit"
+$pluginRoot = Join-Path $repoRoot "plugins\fe-devkit"
 $localPlugins = Join-Path $env:USERPROFILE ".cursor\plugins\local"
-$dest = Join-Path $localPlugins "dx-fe-devkit"
+$dest = Join-Path $localPlugins "fe-devkit"
 
 $manifest = Join-Path $pluginRoot ".cursor-plugin\plugin.json"
 if (-not (Test-Path $manifest)) {
@@ -56,6 +56,6 @@ foreach ($name in $include) {
   }
 }
 
-Write-Host "Installed (copy): ~/.cursor/plugins/local/dx-fe-devkit"
-Write-Host "Next: Developer: Reload Window, then enable 'dx-fe-devkit' in Customize -> Plugins."
+Write-Host "Installed (copy): ~/.cursor/plugins/local/fe-devkit"
+Write-Host "Next: Developer: Reload Window, then enable 'fe-devkit' in Customize -> Plugins."
 Write-Host "Re-run this script after editing the repo; local is a snapshot, not a live link."

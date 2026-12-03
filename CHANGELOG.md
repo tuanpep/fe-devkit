@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — 2026-12-03
+
+- Plugin id is **fe-devkit**. Design skills are **fe-ui** and **fe-ui-review**.
+- Install path is `plugins/fe-devkit/`. Local link scripts copy to `~/.cursor/plugins/local/fe-devkit`.
+
 ## 0.6.1 — 2026-12-03
 
 - `next-app` placement wins when an older skill still says `domain/`, `data/`, `*.spec`, or an Nx test target.
@@ -26,15 +31,15 @@
 - Hub-style expansion for **fe-performance**, **fe-security**, **fe-testing**, **fe-forms**, **fe-naming**, **fe-i18n** (reference docs + binding fields).
 - **fe-architecture**: agent workflow, standards comparison, richer feature boundaries.
 - New **fe-git-workflow** skill (12 skills); **fe-kit** routing and **repo-binding-template** updated.
-- **dx-ui** / **dx-ui-review** documentation updates.
+- **fe-ui** / **fe-ui-review** documentation updates.
 
 ## 0.3.2 — 2026-04-01
 
-- Move plugin payload under `plugins/dx-fe-devkit/` so team marketplace `pluginRoot` resolves (fixes install ENOENT).
+- Move plugin payload under `plugins/fe-devkit/` so team marketplace `pluginRoot` resolves (fixes install ENOENT).
 
 ## 0.3.1 — 2026-04-01
 
-- `dx-ui`: floorplan-first create rules (P1–P7 + one job before layout).
+- `fe-ui`: floorplan-first create rules (P1–P7 + one job before layout).
 - P1 browse vs work-queue chrome; table find/compare/open/act checklist.
 - Density = task / one density per page; essentials-first forms; space/border before elevation.
 - Expanded agent anti-patterns for mixed jobs, mixed density, and all-fields-visible defaults.
