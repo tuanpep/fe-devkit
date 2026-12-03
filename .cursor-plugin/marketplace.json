@@ -1,0 +1,18 @@
+{
+  "name": "dx-fe-devkit-plugins",
+  "owner": {
+    "name": "dx-fe-devkit"
+  },
+  "metadata": {
+    "description": "React agent kit for a normal Next.js App Router product app, plus optional enterprise Nx and admin UX skills.",
+    "version": "0.6.0",
+    "pluginRoot": "plugins"
+  },
+  "plugins": [
+    {
+      "name": "dx-fe-devkit",
+      "source": "dx-fe-devkit",
+      "description": "14 skills. Default fe-next for a single Next.js App Router app. Hub fe-kit. Also fe-architecture, dx-ui, dx-ui-review, fe-testing, fe-forms, fe-i18n, fe-security, fe-performance, fe-naming, fe-mantine, fe-git-workflow, fe-url-state."
+    }
+  ]
+}

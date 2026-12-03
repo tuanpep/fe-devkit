@@ -1,0 +1,15 @@
+---
+description: >-
+  When doing React or Next.js UI work, resolve repo project-binding, then
+  route a normal Next.js app to fe-next and everything else through fe-kit.
+alwaysApply: false
+globs:
+  - "**/*.{tsx,ts,jsx,js}"
+---
+
+# DX FE DevKit
+
+1. Read repo `AGENTS.md` and `.cursor/skills/**/project-binding.md` if present.
+2. If `package.json` depends on `next` and not `nx`, profile is `next-app`. Placement is `@fe-next`. Do not add `src/`, Nx projects, or `features/<slice>/{api,data,domain,ui}`.
+3. Otherwise use `@fe-kit`. Nx and Module Federation live under `fe-architecture` only when `nx` is installed or binding says `enterprise-slices`.
+4. Do not assume Tailwind, Ant Design, or a monorepo path unless `package.json` or binding says so. Map UI to the installed component library.

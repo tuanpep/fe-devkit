@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dx-fe-devkit",
+  "description": "Portable agent kit for a Next.js App Router product app, with enterprise React skills when the repo uses them.",
+  "version": "0.6.0",
+  "author": { "name": "dx-fe-devkit" },
+  "license": "MIT"
+}
