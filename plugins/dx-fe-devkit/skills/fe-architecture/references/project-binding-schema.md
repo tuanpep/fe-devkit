@@ -1,5 +1,7 @@
 # Project binding schema (`fe-architecture`)
 
+Profile **`enterprise-slices`** only (Nx, or a binding that says so). A single Next.js app copies [project-binding.next-app.md](../../../templates/repo-bootstrap/project-binding.next-app.md) and does not use the fields below.
+
 Copy this into **the repository** at `.cursor/skills/fe-architecture/references/project-binding.md` (or merge into root `AGENTS.md`).
 
 ## Required fields

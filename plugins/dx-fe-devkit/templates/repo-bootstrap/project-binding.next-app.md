@@ -21,7 +21,7 @@ Replace any row the repo does not use. Do not add Nx, `src/`, or `features/<slic
 | Copy | `messages/<locale>.json` |
 | Unit tests | colocated `*.test.ts(x)`; lib-only may use `__tests__/` |
 | E2E | `e2e/*.spec.ts` |
-| Test wrapper | `test-utils/render` |
+| Test wrapper | the repo's render helper, if it has one (`test-utils/render`). Do not add one for a single test |
 | Env module | the one file the repo already has (`app/env.ts` or `lib/env.ts`) |
 | Import alias | `@/` |
 | Do not add | `src/`, `pages/`, `packages/`, root `components/`, `hooks/`, `services/`, `middleware.ts` on Next.js 16+ |
@@ -103,7 +103,7 @@ If a script is missing, use the script the repo already has. Do not invent one.
 
 | Field | Value |
 | ----- | ----- |
-| Runner | Vitest |
+| Runner | Vitest when `vitest` is installed; otherwise the repo's unit runner |
 | E2E | Playwright |
 | Queries | `getByRole` |
 | Mock boundary | the repo's single fetch helper, not `useQuery` |

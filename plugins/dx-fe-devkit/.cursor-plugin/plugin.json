@@ -1,7 +1,7 @@
 {
   "name": "dx-fe-devkit",
   "displayName": "DX FE DevKit",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Agent kit for a normal Next.js App Router product app (fe-next) and, when the repo uses them, enterprise slices, admin UX, tests, i18n, security, performance, forms, and Mantine. 14 skills. One repo-binding template per profile.",
   "author": {
     "name": "dx-fe-devkit"

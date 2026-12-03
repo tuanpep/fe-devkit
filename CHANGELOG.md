@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 2026-12-03
+
+- `next-app` placement wins when an older skill still says `domain/`, `data/`, `*.spec`, or an Nx test target.
+- i18n source locale comes from the repo binding. `next-intl` uses `useTranslations` / `getTranslations`.
+- Page example awaits `params` in the server child. Test wrapper is not required for a single test.
+- Fixed relative links in the Mantine binding example, the admin binding example, spacing notes, and the i18n key workflow.
+
 ## 0.6.0 — 2026-12-03
 
 - Default profile is a single Next.js App Router product app (`next-app`), the same shape as a normal frontend repo: thin `app/` routes, `modules/<feature>/{components,lib,actions.ts}`, shared `lib/`.

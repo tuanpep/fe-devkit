@@ -2,6 +2,8 @@
 
 File patterns: binding + `@fe-naming` [project-binding](../../fe-naming/references/project-binding.md).
 
+Profile `next-app`: `*.test.ts(x)` next to `modules/<feature>/components` and `lib/`. Lib-only tests may sit in `__tests__/`. The `ui/` / `domain/` / `data/` rows below are `enterprise-slices`.
+
 ## Placement
 
 | Source | Spec |

@@ -1,11 +1,11 @@
 ---
 name: fe-testing
 description: >-
-  Enterprise React testing: test levels (static, unit, integration, E2E), Jest,
-  React Testing Library, MSW, React Query in tests, forms/mutations, a11y
-  (jest-axe when bound), Playwright scope and auth. Binding fe-testing.
-  Use when adding *.spec.ts(x), choosing test depth, mocking HTTP, flaky CI,
-  or verify-matrix requires colocated specs.
+  React test levels (static, unit, integration, E2E). Vitest and *.test.ts(x)
+  on profile next-app; Jest and *.spec.ts(x) when binding says so. React
+  Testing Library, MSW, React Query, forms, a11y (jest-axe when bound), and
+  Playwright. Use when adding tests, choosing depth, mocking HTTP, or fixing
+  flaky CI. Binding fe-testing.
 ---
 
 # FE testing
@@ -43,13 +43,13 @@ Portable skill (`plugins/dx-fe-devkit/skills`). **Commands and wrappers:** [repo
 ```
 Resolve binding → pick level (test-levels) → colocate spec →
 use render helper + MSW → assert user-observable outcomes →
-binding test command (Nx path from project-binding)
+binding test command (an Nx target only when the repo has Nx)
 ```
 
 | Step | Action |
 | ---- | ------ |
 | 0 | Binding: `test` command, `render` helper path, MSW init |
-| 1 | Choose level — default **integration** for pages; **unit** for `domain/` pure rules |
+| 1 | Choose level — default **integration** for screens; **unit** for pure `lib/` or `domain/` |
 | 2 | Add/update handlers to match **API types** |
 | 3 | Write failing test → implement → [verify-matrix](../fe-kit/references/verify-matrix.md) |
 | 4 | E2E only when matrix or product risk requires ([e2e-scope](references/e2e-scope.md)) |
@@ -59,7 +59,7 @@ binding test command (Nx path from project-binding)
 | Topic | Skill |
 | ----- | ----- |
 | Spec file names | `@fe-naming` |
-| Query hooks live in `data/` | `@fe-architecture` [server-state](../fe-architecture/references/server-state.md) |
+| Query hooks | `next-app`: beside the screen or in `lib/`. Enterprise slices: `data/` — `@fe-architecture` [server-state](../fe-architecture/references/server-state.md) |
 | Submit/pending/disabled submit | `@fe-forms` + [forms-validation-ux](../dx-ui/references/forms-validation-ux.md) |
 | Permission-denied UI | `@dx-ui` [permissions-ux](../dx-ui/references/permissions-ux.md) |
 | Security HTML cases | `@fe-security` [xss-and-html](../fe-security/references/xss-and-html.md) (optional RTL) |

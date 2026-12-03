@@ -48,7 +48,7 @@ test submit/pending (@fe-testing forms-and-mutations) → verify-matrix
 | 0 | Binding: form library, schema lib, field wrappers, error payload shape |
 | 1 | Match page pattern P3 / wizard from `dx-ui` |
 | 2 | `defaultValues` + validation mode per UX doc |
-| 3 | Mutation from `data/`; onSuccess navigates per product |
+| 3 | `next-app`: submit from `modules/<feature>/actions.ts`. Enterprise slices: mutation from `data/`. Navigate on success per product |
 | 4 | Map API errors through binding mapper — single function |
 | 5 | [verify-matrix](../fe-kit/references/verify-matrix.md): form flow → submit/pending tests |
 

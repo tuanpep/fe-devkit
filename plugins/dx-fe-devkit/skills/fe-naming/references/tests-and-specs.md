@@ -1,6 +1,6 @@
 # Tests & specs
 
-Binding defines suffix — default in kit examples: **`*.spec.ts(x)`**.
+Binding defines the suffix. Profile `next-app` uses **`*.test.ts(x)`**. The enterprise examples below use **`*.spec.ts(x)`** when binding does not say otherwise.
 
 ## File names
 

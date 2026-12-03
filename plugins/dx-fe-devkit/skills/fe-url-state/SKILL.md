@@ -36,7 +36,7 @@ Portable skill (`plugins/dx-fe-devkit/skills`). **Router & helpers:** [repo-bind
 
 ```
 Resolve binding (router + param naming) → list which keys are URL-owned →
-schema + defaults in domain/ → parse on entry → wire list query queryKey(filters) →
+schema + defaults in `modules/<feature>/lib/` on next-app, else `domain/` → parse on entry → wire list query queryKey(filters) →
 update URL via binding adapter (replace + debounce for text) →
 @fe-testing URL cases → optional @fe-security if params navigate or redirect
 ```

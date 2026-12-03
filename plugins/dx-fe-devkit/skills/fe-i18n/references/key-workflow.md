@@ -1,16 +1,16 @@
 # Key workflow
 
-Binding defines library (`react-i18next`, `react-intl`, etc.) and file layout.
+Binding defines the library and the file layout. On profile `next-app` with `next-intl`, use `useTranslations` / `getTranslations` and `messages/<locale>.json` (`@fe-next` [i18n](../../fe-next/references/i18n.md)). Other stacks use `t()` / `Trans`.
 
 ## Adding a string
 
 | Step | Action |
 | ---- | ------ |
-| 1 | Search existing keys in module namespace — reuse before create |
-| 2 | Add key to **source locale** (usually `en`) per [key-structure](key-structure.md) |
-| 3 | Mirror in all **shipped** locales or follow WIP policy — [key-verify](key-verify.md) |
-| 4 | Replace literal in component with `t('...')` or `Trans` |
-| 5 | Run binding verify command |
+| 1 | Search existing keys in the module namespace — reuse before create |
+| 2 | Add the key to the **source locale from binding** (do not assume `en`) per [key-structure](key-structure.md) |
+| 3 | Mirror it in every **shipped** locale, or follow the WIP policy — [key-verify](key-verify.md) |
+| 4 | Replace the literal with the binding helper |
+| 5 | Run the binding verify command |
 
 ## Reuse vs duplicate
 
@@ -20,7 +20,7 @@ Binding defines library (`react-i18next`, `react-intl`, etc.) and file layout.
 | Module-level `empty.noResults` | Copy-paste empty state per list |
 | Feature-specific only when meaning differs | “Delete” vs “Remove” without product reason |
 
-Pick **one** verb for primary save per module ([fe-forms](../fe-forms/SKILL.md) copy).
+Pick **one** verb for primary save per module ([fe-forms](../../fe-forms/SKILL.md) copy).
 
 ## Namespaces
 

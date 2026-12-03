@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "React agent kit for a normal Next.js App Router product app, plus optional enterprise Nx and admin UX skills.",
-    "version": "0.6.0",
+    "version": "0.6.1",
     "pluginRoot": "plugins"
   },
   "plugins": [

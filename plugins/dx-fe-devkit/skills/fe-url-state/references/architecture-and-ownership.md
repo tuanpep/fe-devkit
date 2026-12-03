@@ -1,8 +1,8 @@
 # Architecture and ownership
 
-Per `@fe-architecture` vertical slice.
+**`next-app`:** one parser module at `modules/<feature>/lib/search-params.ts`. The screen in `components/` reads it. Do not add `domain/` or `data/` for URL state (`@fe-next` [data](../../fe-next/references/data.md)).
 
-## Suggested files
+**`enterprise-slices`:** per `@fe-architecture` vertical slice. Suggested files:
 
 | File | Responsibility |
 | ---- | ---------------- |
@@ -12,7 +12,7 @@ Per `@fe-architecture` vertical slice.
 | `ui/OrderListPage.tsx` | Layout; wires filters toolbar to hook |
 | `ui/OrderListFilters.tsx` | Controlled inputs; calls URL update helpers |
 
-Keep **router imports** inside `data/` (or a thin `data/url-state/` submodule), not scattered in presentational `ui/` components.
+On enterprise slices, keep **router imports** inside `data/` (or a thin `data/url-state/` submodule), not scattered in presentational `ui/` components. On `next-app`, the screen may call the `nuqs` parser directly.
 
 ## Hook naming
 
@@ -35,4 +35,4 @@ Namespace keys: `?orders.sort=…&orders.page=…` vs flat keys — **one conven
 
 ## Code splitting
 
-List pages already lazy-loaded via `*Page` — URL hooks load with the feature chunk; no extra splitting required unless a heavy serializer is shared (keep in `domain/`).
+URL hooks load with the feature screen. No extra split unless a heavy serializer is shared (`lib/` on `next-app`, `domain/` on enterprise slices). Enterprise list pages are already lazy via `*Page`.

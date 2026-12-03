@@ -128,7 +128,7 @@ Ant `margin*` / `padding*` from `theme.useToken()` (default algorithm):
 | `padding` / `margin` | 16 | T1 |
 | `paddingLG` / `marginLG` | 24 | T2 |
 
-Compliance Mantine theme mirrors these in `complianceAntdScalars` — see [project-binding-compliance-mantine](project-binding-compliance-mantine.md#spacing-ant--mantine).
+Compliance Mantine theme mirrors these in `complianceAntdScalars` — see [project-binding-compliance-mantine](examples/project-binding-compliance-mantine.md#spacing-ant--mantine).
 
 ### Mantine `gap` / `p` / `m` shorthand (compliance)
 

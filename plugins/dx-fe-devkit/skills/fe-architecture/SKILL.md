@@ -76,7 +76,7 @@ Detail: [agent-workflow](references/agent-workflow.md).
 
 ## Module public surface
 
-App imports each product module only from **`index.ts`** (routes + navigation).
+Enterprise slices only: the app imports each product module from **`index.ts`** (routes + navigation). Profile `next-app` does not add those barrels.
 
 ## Terms
 

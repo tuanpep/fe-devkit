@@ -14,14 +14,23 @@ export default function Page({
   params: Promise<{ projectId: string }>;
 }) {
   return (
-    <Suspense fallback={<RecordPageSkeleton />}>
+    <Suspense fallback={<FeatureSkeleton />}>
       <Content params={params} />
     </Suspense>
   );
 }
+
+async function Content({
+  params,
+}: {
+  params: Promise<{ projectId: string }>;
+}) {
+  const { projectId } = await params;
+  return <FeatureScreen projectId={projectId} />;
+}
 ```
 
-Await `params` in the server child (Next.js 16+). On an older App Router, follow `node_modules/next/dist/docs/`. Invalid ids that siblings treat as missing call `notFound()` before paint.
+`FeatureScreen` and `FeatureSkeleton` live in that feature's `components/`. Names above are examples. On Next.js 16+, `params` is a Promise; await it in the server child. On an older App Router, follow `node_modules/next/dist/docs/`. Invalid ids that siblings treat as missing call `notFound()` before paint.
 
 ## Errors
 

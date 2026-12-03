@@ -6,7 +6,7 @@ Maps **dx-ui** patterns to a sample **catalog-management** module after a Mantin
 | --------- | ------- |
 | Module `AGENTS.md` (in consumer repo) | Routes, domain UX, ship scope |
 | Glob-scoped Cursor rule (optional) | Agent constraints under `catalog-management/**` |
-| [@fe-architecture project-binding](../../fe-architecture/references/project-binding.md) | Module/feature layout, not visual primitives |
+| [@fe-architecture project-binding](../../../fe-architecture/references/project-binding.md) | Module/feature layout, not visual primitives |
 
 ## Skill stack (catalog UI work)
 
@@ -49,7 +49,7 @@ Unlayered component imports prevent unlayered shell resets from automatically ou
 
 ## Spacing (Ant → Mantine)
 
-Design language: [spacing-hierarchy](../../dx-ui/references/spacing-hierarchy.md) (T0/T1/T2). Tokens: `ui/theme/complianceAntdTokens.ts` (regenerate via `scripts/generate-antd-tokens.mjs`).
+Design language: [spacing-hierarchy](../spacing-hierarchy.md) (T0/T1/T2). Tokens: `ui/theme/complianceAntdTokens.ts` (regenerate via `scripts/generate-antd-tokens.mjs`).
 
 | dx-ui tier | Ant scalar | Mantine `theme.spacing` | Typical compliance usage |
 | ---------- | ---------- | ------------------------- | ------------------------ |
@@ -81,7 +81,7 @@ Queue context (search, filters, page) must survive open/return. Case **detail** 
 
 ## Page recipes (CRUD)
 
-Canonical region stacks for catalog CRUD. Criteria: `@dx-ui` [page-templates](page-templates.md) + [layout-design](layout-design.md). Overlay policy stays in AGENTS.md (group dialogs; record detail route; document-prep fullscreen).
+Canonical region stacks for catalog CRUD. Criteria: `@dx-ui` [page-templates](../page-templates.md) + [layout-design](../layout-design.md). Overlay policy stays in AGENTS.md (group dialogs; record detail route; document-prep fullscreen).
 
 | ID | Pattern | Region stack |
 | -- | ------- | ------------ |
@@ -158,7 +158,7 @@ May remain until explicitly replaced; **retention ≠ migration complete**:
 | New or touched screen | Score with `@dx-ui`; implement with this binding + Mantine direct imports |
 | PR UX review | `@dx-ui-review` — cite `dx-ui/references/*`; implementation hints from this file |
 | Visual-only swap | Keep RHF, TanStack state, permissions, i18n keys, mutation payloads |
-| Shared primitive | Follow `@fe-architecture` [module-ui-component-packages](../../fe-architecture/references/module-ui-component-packages.md) — **no** Mantine re-export barrels |
+| Shared primitive | Follow `@fe-architecture` [module-ui-component-packages](../../../fe-architecture/references/module-ui-component-packages.md) — **no** Mantine re-export barrels |
 
 ## Anti-patterns (compliance + Mantine)
 
@@ -178,4 +178,4 @@ May remain until explicitly replaced; **retention ≠ migration complete**:
 | Focused test | `yarn nx run admin:test --runInBand --runTestsByPath <spec>` |
 | Manual | `yarn start` → **4200** — keyboard path, loading/empty/error on affected route |
 
-After UX refactor, rerun [dx-ui-review verification](../../dx-ui-review/references/verification.md) minimum checks.
+After UX refactor, rerun [dx-ui-review verification](../../../dx-ui-review/references/verification.md) minimum checks.
