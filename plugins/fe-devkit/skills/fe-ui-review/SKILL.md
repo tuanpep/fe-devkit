@@ -71,8 +71,8 @@ Do not invent design criteria, pick a component library, or change business beha
 
 1. **Scope** — screens, routes, or files in. Out of scope explicit. [audit-workflow](references/audit-workflow.md)
 2. **Inventory** — one row per screen: pattern ID, **P2 sub-template when P2**, primary job. [screen-inventory](references/screen-inventory.md)
-3. **Classify** — P1–P7 via `@fe-ui` [context-to-choices](../fe-ui/references/context-to-choices.md). **P2:** name **P2a–P2d**. Load matching refs
-4. **Score** — [design-review-scorecard](../fe-ui/references/design-review-scorecard.md). Rows **14–15** when P2 / P4; row **16** (color) on every screen
+3. **Classify** — P1–P8 via `@fe-ui` [context-to-choices](../fe-ui/references/context-to-choices.md). **P2:** name **P2a–P2d**. **P8:** name graph or chat. Load matching refs
+4. **Score** — [design-review-scorecard](../fe-ui/references/design-review-scorecard.md). Rows **14–15** when P2 / P4; row **17** when P8; row **16** (color) on every screen
 5. **Gap report** — [gap-report-template](references/gap-report-template.md). Every gap links `fe-ui/references/<file>.md`
 6. **Prioritize** — [refactor-tiers](references/refactor-tiers.md): P0 → P1 → P2 polish
 7. **Plan diff** — minimal change. One pattern family per PR. [incremental-refactor](references/incremental-refactor.md)

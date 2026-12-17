@@ -2,7 +2,7 @@
 
 Cursor plugin repo — marketplace at `.cursor-plugin/marketplace.json`, plugin at `plugins/fe-devkit/`.
 
-Default profile is a single Next.js App Router product app (`@fe-next`). Enterprise Nx / slice layout stays behind profile `enterprise-slices`.
+Default profile is a single Next.js App Router console (`@fe-next`): the studio for an agents factory. Principles: [principles.md](plugins/fe-devkit/skills/fe-next/references/principles.md). Studio screen: `fe-ui` P8. Enterprise Nx / slice layout stays behind profile `enterprise-slices`.
 
 | Doc | Purpose |
 | --- | ------- |

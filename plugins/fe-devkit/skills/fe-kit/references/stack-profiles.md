@@ -11,7 +11,7 @@ Detect from `package.json`, then binding. A single Next.js product app is the de
 
 | Profile | Signals | Where code goes |
 | ------- | ------- | ---------------- |
-| **next-app** | `next`, no `nx` | `@fe-next`. Thin `app/` routes, `modules/<feature>/{components,lib,actions.ts}`, shared `lib/`. Not enterprise slice folders |
+| **next-app** | `next`, no `nx` | `@fe-next`. Thin `app/` routes, `modules/<feature>/{components,lib,actions.ts}`, shared `lib/`. Console studio: [principles](../../fe-next/references/principles.md). Not enterprise slice folders |
 | **nx-mf-host** | `nx`, `@nx/*`, module federation config | `@fe-architecture`. App merges routes; remotes expose `./Module`; lazy inside module `routing/` |
 | **nx-apps** | `nx`, no MF | `@fe-architecture` slice layout; simpler deploy |
 | **vite-spa** | `vite`, single `src/` | `features/` or `modules/` per binding |
@@ -19,7 +19,7 @@ Detect from `package.json`, then binding. A single Next.js product app is the de
 | **antd-product** | `antd` | UI library overlay. `@fe-ui` maps patterns to Ant components. No adapter skill: component APIs from current antd docs (Context7 or ant.design) at the pinned major; design criteria stay in `@fe-ui` |
 | **design-system-package** | `@org/ui-*` | Map in `fe-ui` `project-binding.md`; `fe-architecture` module `ui/<role>/` for module-only primitives |
 
-`next-app` worked defaults (Mantine, next-intl, TanStack Query, nuqs, Zod, Vitest, Playwright): [project-binding.next-app.md](../../../templates/repo-bootstrap/project-binding.next-app.md). Use that file when bootstrapping a repo shaped like a normal product frontend. Change the rows the repo does not match.
+`next-app` worked defaults (Mantine, next-intl, TanStack Query, nuqs, Zod, Vitest, Playwright): [project-binding.next-app.md](../../../templates/repo-bootstrap/project-binding.next-app.md). Use that file when bootstrapping the agents-factory console. Change the rows the repo does not match.
 
 ## Version discipline
 

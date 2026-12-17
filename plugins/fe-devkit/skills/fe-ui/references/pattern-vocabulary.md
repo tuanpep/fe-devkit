@@ -13,8 +13,11 @@ Canonical names aligned with Ant [overview](https://ant.design/docs/spec/overvie
 | P5 | **Settings / admin** | Rare configuration | Section nav, search, role scope |
 | P6 | **Result** | Post-submit clarity | Outcome, next step CTA |
 | P7 | **Exception** | Failure recovery | Reason, fix, escape hatch |
+| P8 | **Studio** | Shape and prove one agent | Graph or chat, inspector, run dock, save / publish / run |
 
 **P4 is not triage:** sustained list+detail → P1+P2 or [layout-design](layout-design.md), not a workbench hub.
+
+**P8:** agent list, eval table, and settings each keep their own route. Graph mode and chat mode are two presentations of the same agent. Recipe: [page-templates](page-templates.md) § P8.
 
 ## State dimensions (orthogonal to page type)
 
@@ -33,6 +36,7 @@ Canonical names aligned with Ant [overview](https://ant.design/docs/spec/overvie
 | Detail action → stay on detail | Refetch; show toast; no arbitrary redirect |
 | Modal filter → apply | Toolbar summary updates; list does not silently reset |
 | Settings search → jump | Focus target section |
+| Studio link → panes | Node, run, and mode in the URL restore the workspace |
 
 ## Cross-cutting composites
 
@@ -40,6 +44,7 @@ Canonical names aligned with Ant [overview](https://ant.design/docs/spec/overvie
 | --------- | ---------- |
 | **Operational module** | P1 + P2 + dialogs (P3 fragments) |
 | **Catalog admin** | P1 + P2 + P3 + deactivate confirm |
+| **Agents factory** | P1 catalogs → **P8** studio; runs P1 → trace, deep link into P8; settings P5 |
 | **Collaboration rail** | P2 + side panel (comments, exchange) |
 | **Import/export** | P1 header menus + progress dialog + preview — [export-import-print](export-import-print.md) |
 
@@ -65,5 +70,6 @@ Recipes and separation toolkit: [page-templates](page-templates.md) § P2.
 | Settings (form spec) | P5 |
 | Visualization page | — (see [dashboards-and-viz](dashboards-and-viz.md); not a page archetype) |
 | Result / Exception | P6 / P7 |
+| Studio workspace | P8 |
 
 From a feature brief, pick options with [context-to-choices](context-to-choices.md). Recipes: [page-templates](page-templates.md). Overlay choice: [overlays-decision-tree](overlays-decision-tree.md).

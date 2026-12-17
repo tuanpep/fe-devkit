@@ -5,9 +5,9 @@
 | Skill | Scope |
 | ----- | ----- |
 | `fe-kit` | Routing, bindings, bootstrap, verify |
-| `fe-next` | Next.js App Router product app: `app/`, `modules/`, `lib/`, RSC, next-intl, Query, URL state |
+| `fe-next` | Next.js App Router console: `app/` addresses, `modules/` factory capabilities, one client island for the agent studio, RSC, next-intl, Query, URL state |
 | `fe-architecture` | Enterprise modules, slices, layers, public API, RQ, Nx/MF, strangler, audits |
-| `fe-ui` | Task-UI and admin UX patterns / implement (Ant spec as the pattern language; components from binding) |
+| `fe-ui` | Console admin UX, including the P8 agent studio (Ant spec as the pattern language; components from binding) |
 | `fe-ui-review` | Audit existing UI: gap reports, refactor plans, flow-based redesign |
 | `fe-tokens` | Design-token layers, single source and generate command, theming/brand/dark pipeline, token governance and raw-value lint, Storybook state contract |
 | `fe-naming` | Identifiers, paths, hooks, tests, query keys, i18n key *path shape* |
@@ -29,7 +29,7 @@
 
 **Intentional splits:** `fe-ui` (implement criteria) vs `fe-ui-review` (audit process). `fe-performance` (optimize CWV) vs `fe-observability` (emit/report). `fe-naming` (key path shape) vs `fe-i18n` (workflow/ICU/verify). `fe-ui` (visual criteria), `fe-tokens` (token source and governance), `fe-components` (Mantine implementation), and `fe-mantine` (API lookup). `fe-security` (tokens, CSRF, redirects) vs `fe-session` (session lifecycle UX). `fe-architecture` (query keys, layers) vs `fe-data-sync` (sync behavior on top) vs `fe-api-contract` (backend contract consumption). `fe-next` (Next.js App Router placement) vs `fe-architecture` (enterprise slices).
 
-**Out of scope (first-party):** marketing sites, non-React stacks, full DevOps/CDN, Tailwind / shadcn / React Native as kit skills. A signed-in Next.js product app (auth, settings, records) is in scope via `fe-next` even when it is not an admin console.
+**Out of scope (first-party):** marketing sites, non-React stacks, full DevOps/CDN, Tailwind / shadcn / React Native as kit skills. The intended Next.js app is the agents-factory console (catalogs plus the P8 studio) via `fe-next` and `fe-ui`.
 
 **Add-ons:** [external-catalog.md](external-catalog.md) (Vercel RBP, composition, PatternsDev, react-doctor, Context7, Mantine upstream).
 
@@ -39,8 +39,8 @@ Repo facts: one [repo-binding-template.md](repo-binding-template.md) (or split f
 
 | Concern | First-party | External / binding |
 | ------- | ----------- | ------------------ |
-| Next.js App Router product app | `fe-next` | Repo binding (`next-app`) |
-| Admin list/detail/form UX | `fe-ui`, `fe-ui-review` | - |
+| Next.js App Router console (agents-factory studio) | `fe-next` | Repo binding (`next-app`). Principles: `fe-next/references/principles.md` |
+| Admin list/detail/form UX | `fe-ui`, `fe-ui-review` | P8 studio workspace in `fe-ui` page templates |
 | Redesign of existing flows | `fe-ui-review` (Redesign mode) → `fe-testing`, `fe-architecture`, `fe-flags`, `fe-url-state` | - |
 | Color use / contrast | `fe-ui` (`color-and-contrast`) | Theme overrides in binding |
 | Accessibility (WCAG 2.2, ARIA widgets) | `fe-ui` (`accessibility-wcag`, `wcag-22-and-aria-patterns`), `fe-testing` | Conformance audit → specialist |

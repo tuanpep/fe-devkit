@@ -16,7 +16,7 @@ Next.js 16 uses root `proxy.ts` (`export function proxy`) for request intercepti
 
 ## Performance
 
-- `"use client"` on screens, not on every leaf.
+- `"use client"` on a catalog screen, or once on the studio island. Not on every leaf. Graph renderer and code editor load with `next/dynamic` from that island ([principles](principles.md)).
 - Named icon imports. Enable `optimizePackageImports` for the icon package when the repo already does.
 - Slow I/O in the async Suspense child. Parallelize independent fetches.
 - In-app links use `next/link`.

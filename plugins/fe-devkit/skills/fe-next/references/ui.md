@@ -6,7 +6,7 @@ Feature screens live in `modules/<feature>/components/`. Shared chrome and contr
 
 Add a CSS module only when the component library cannot express the layout or interaction. Do not restyle a library control to mimic a second design system.
 
-`"use client"` goes on the screen file that handles input. Split screens by reason to change (list, detail, form, chrome), not by line count.
+`"use client"` goes on the catalog screen that handles input, or once on the studio island ([principles](principles.md)). Split screens by reason to change (list, detail, form, workspace), not by line count. Studio regions and modes: `@fe-ui` P8.
 
 ## Accessibility
 

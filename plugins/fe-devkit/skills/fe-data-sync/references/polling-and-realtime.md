@@ -11,8 +11,18 @@ UX of live surfaces: `@fe-ui` [collaboration-surfaces](../../fe-ui/references/co
 | Server to client only: notifications, status, progress | **SSE** | One-way, plain HTTP, built-in reconnect in `EventSource` |
 | Two-way, high frequency, presence, collaborative cursors | **WebSocket** | Only when the client must also send often |
 | Long job progress | Poll the job resource, or SSE for that job | Stop on terminal state (export/import jobs: [file-transfer](../../fe-architecture/references/file-transfer.md#async-job)) |
+| Open agent run, token by token | SSE into the editor-session buffer. Invalidate the run query when the run settles | Polling drops tokens. Writing each token into Query rerenders every catalog that shares the client |
 
 Choose the first row that meets the need. A transport beyond polling needs a binding entry and a platform owner.
+
+## Studio run stream
+
+Owners: `@fe-next` [principles](../../fe-next/references/principles.md) (session vs Query) and `@fe-ui` P8 (the dock).
+
+- Append tokens to the editor-session buffer. Invalidate `runs` when the run is terminal.
+- The island opens this stream and closes it on unmount. It is separate from a shell notification connection.
+- Reconnect uses the rules below. After reconnect, resume the stream if the server supports it, and invalidate the settled run if the terminal event was missed.
+- Cancel is a mutation through the feature write door, then close the stream.
 
 ## Polling
 

@@ -4,7 +4,7 @@
     "name": "fe-devkit"
   },
   "metadata": {
-    "description": "React agent kit for a normal Next.js App Router product app, plus enterprise Nx, admin UX and redesign, design tokens, testing, API contracts, data sync, sessions, and upgrades.",
+    "description": "React agent kit for a Next.js App Router console (agents-factory studio), plus enterprise Nx, admin UX and redesign, design tokens, testing, API contracts, data sync, sessions, and upgrades.",
     "version": "0.8.0",
     "pluginRoot": "plugins"
   },

@@ -2,7 +2,7 @@
 
 Ant spec and research: [detail-page](https://ant.design/docs/spec/detail-page), [research-list](https://ant.design/docs/spec/research-list), [research-form](https://ant.design/docs/spec/research-form), [research-workbench](https://ant.design/docs/spec/research-workbench), [research-result](https://ant.design/docs/spec/research-result), [research-exception](https://ant.design/docs/spec/research-exception). Map: [ant-spec-index](ant-spec-index.md).
 
-**One job per screen:** pick a single primary job (find, review, create/edit, configure, confirm outcome). Do not combine browse-list + full edit + decision modal chrome on the same route.
+**One job per screen:** pick a single primary job (find, review, create/edit, configure, confirm outcome, or shape-and-prove one agent). Browse-list, full edit, and a decision stay on separate routes. P8 is the shape-and-prove job, and it includes the live run.
 
 **List sub-templates:** query table (dense fields), standard list, card list, search list, member management, **work queue** — pick before layout.
 
@@ -174,10 +174,76 @@ After submit or batch job:
 - No humorous tone for enterprise admin.
 - Distinct from **filtered empty** on list—see [feedback-states](feedback-states.md).
 
+## P8 — Studio
+
+The console workspace for one agent. Job: **shape and prove this agent**. Authoring and the live run share the route. The graph is the spec and the run map (same idea as n8n and LangSmith graph mode). Chat mode is the other presentation of that agent (LangSmith chat mode, Copilot Studio test pane).
+
+Placement of the route and the client island: `@fe-next` [principles](../../fe-next/references/principles.md). This file owns the regions.
+
+### Modes
+
+Pick one mode before drawing. The switch lives in the studio bar and in the URL (`mode`).
+
+| Mode | Primary region | Secondary |
+| ---- | -------------- | --------- |
+| **Graph** | Canvas (palette, nodes, edges) | Inspector for the selected node. Run dock shows the same graph's execution. |
+| **Chat** | Conversation | Trace of that thread (tool calls, errors, timing). Graph mode stays on the mode switch. |
+
+### Regions
+
+```text
++--+------------------------------------------+
+|  | Bar: agent name, mode, Save, Publish, Run |
+|n +------------------------+-----------------+
+|a | Representation         | Inspector       |
+|v | graph canvas or chat   | selected node   |
+|  +------------------------+-----------------+
+|  | Run dock (collapsible): status, trace    |
++--+------------------------------------------+
+```
+
+Shell nav and the workspace switcher stay outside this frame ([layout-design](layout-design.md), [navigation-admin-ia](navigation-admin-ia.md)).
+
+| Region | Rules |
+| ------ | ----- |
+| **Bar** | Identity, mode, and the three writes: save draft, publish, run. Publish is the only one that needs a confirm. Cancel replaces Run while a run is in flight. |
+| **Representation** | One primary. Graph: the canvas fills the pane. Chat: the thread fills the pane. Empty agent: one line and one action (add a step, or write instructions). |
+| **Inspector** | Edits the current selection only. Advanced fields behind disclosure. A run's node I/O can replace the form while that node is selected and a run is open. |
+| **Run dock** | Status in text, not color alone. Tokens, tool calls, errors, duration. The dock collapses. It stays on this route. |
+
+Each pane scrolls inside itself. The shell does not scroll. Density is compact (T0 inside a pane, T1 between panes). No cards on the canvas.
+
+### Behaviors
+
+- Node, run, and mode are shareable in the URL. Opening the link restores the panes.
+- Save writes a draft. Publish writes an immutable version. Fork-from-checkpoint starts a new run.
+- Destructive publish and delete confirm. Cancel a run without a second confirm.
+- Loading: skeleton of the bar and the panes, not a blank page.
+- Omit Publish when the operator cannot publish ([permissions-ux](permissions-ux.md)).
+- Keyboard path for mode, selection, Run, and Cancel ([keyboard-and-power-use](keyboard-and-power-use.md)).
+
+### Leave on other routes
+
+| Surface | Pattern |
+| ------- | ------- |
+| Agent, tool, knowledge, eval catalogs | P1 → this P8, or P1 → P2/P3 for a tool or dataset |
+| Settled runs | P1 → trace. A row can deep-link here with that run selected |
+| Factory settings | P5 |
+| Home | P4 shortcuts into the catalogs. The studio has one route, under the agent. |
+
+### Checklist
+
+- [ ] Named graph or chat before layout
+- [ ] One agent on the route. Catalog, evals, and settings are elsewhere
+- [ ] Inspector matches the selection
+- [ ] Run status is text plus color
+- [ ] Panes scroll inside themselves
+
 ## Composition examples
 
 | Product flow | Template chain |
 | ------------ | -------------- |
+| Agents factory | P1 agent catalog → P8; tools and knowledge P1; runs P1 → trace, or P8 with `run`; settings P5 |
 | Operations queue | P1 → P2; filters in drawer |
 | Catalog admin | P1 → P2; P3 on routes |
 | Secondary message from list | P1 + overlay only |

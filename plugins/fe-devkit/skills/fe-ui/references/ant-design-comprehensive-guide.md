@@ -394,6 +394,8 @@ Scope for ops products: [dashboards-and-viz](dashboards-and-viz.md).
 
 ## 14. Pattern checklists (P1–P7)
 
+The agent studio (P8) is a console pattern, not an Ant research template. Checklist: [page-templates](page-templates.md) § P8.
+
 ### P1 List / queue
 
 - [ ] Table vs list vs card chosen (§4.1)

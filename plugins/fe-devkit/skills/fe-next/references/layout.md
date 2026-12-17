@@ -1,10 +1,11 @@
 # Routes and feature shape
 
-[placement](placement.md). Stack: layout → page → one module screen.
+[placement](placement.md). [principles](principles.md). Stack: layout → page → one module screen.
 
 ## Routes
 
-- A route group such as `(workspace)` is shared chrome, not a feature. Add a second group only for a second shell.
+- `(auth)` and `(console)` are shells, not features. One root `app/layout.tsx` wraps both. Add another group only for another shell.
+- The studio is `app/(console)/agents/[agentId]/page.tsx`. Canvas, inspector, and run dock are regions of that page, not route groups or parallel slots. Node, run, and mode are search params.
 - A page owns params and Suspense. It renders one screen from `modules/`. No `page-client.tsx`.
 
 ```tsx
@@ -52,6 +53,19 @@ modules/<feature>/
 ```
 
 Loading UI stays beside the screen. Move a skeleton to `modules/ui/components/` only when a second feature uses the same one.
+
+## Studio route
+
+The page still awaits `agentId` and renders one screen. That screen is the client island. Regions and graph/chat modes: `@fe-ui` P8 in [page-templates](../../fe-ui/references/page-templates.md).
+
+```text
+modules/agents/
+  components/    catalog screens, workspace island, canvas, inspector, run dock, chat
+  lib/           schema.ts, search-params.ts, editor-session.ts
+  actions.ts     save draft, publish, fork, start or cancel a run
+```
+
+`runs` owns the settled trace list. The open buffer stays in the agents island until the run settles.
 
 ## When a feature grows
 

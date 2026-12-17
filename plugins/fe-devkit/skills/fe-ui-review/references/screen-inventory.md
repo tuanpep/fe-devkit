@@ -9,7 +9,7 @@ Build before a module-wide refactor.
 | S01 | … | P1 | — | Triage queue | S02 list in other module | … |
 | S02 | … | P2 | P2b document | Approve record | S03 catalog detail | … |
 
-Pattern: P1–P7 from `fe-ui` [pattern-vocabulary](../../fe-ui/references/pattern-vocabulary.md). **Sub-template:** P2a–P2d when pattern is P2 (Ant [detail-page](https://ant.design/docs/spec/detail-page)); use `—` otherwise.
+Pattern: P1–P8 from `fe-ui` [pattern-vocabulary](../../fe-ui/references/pattern-vocabulary.md). **Sub-template:** P2a–P2d when pattern is P2 (Ant [detail-page](https://ant.design/docs/spec/detail-page)); graph or chat when pattern is P8; use `—` otherwise.
 
 ## Clustering
 

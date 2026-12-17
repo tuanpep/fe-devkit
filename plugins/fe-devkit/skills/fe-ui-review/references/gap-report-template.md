@@ -65,7 +65,7 @@ Filled exemplar: [sample-gap-report](examples/sample-gap-report.md).
 ### Findings by screen
 
 #### [S01] [name]
-- **Pattern:** [P1–P7; add P2a–P2d or a justified hybrid only for P2]
+- **Pattern:** [P1–P8; add P2a–P2d or a justified hybrid only for P2; graph or chat when P8]
 - **Scorecard:** [table incl. 14–15 when applicable; 16 always]
 - **Gaps:**
   1. **[G-S01-1 · Tier]** [Observation] — criterion: `fe-ui/...` — **Fix:** [minimal change] — **Evidence:** [screenshot / story link, or evidence gap]

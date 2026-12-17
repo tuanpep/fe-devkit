@@ -26,6 +26,7 @@ Chain: P1 → P2 … (if multi-screen)
 | Configures rare system/module options | **P5** | Ops queue chrome |
 | Sees outcome of submit/batch | **P6** | Toast-only for heavy jobs |
 | Hits block/error with recovery path | **P7** | Empty-list copy |
+| Shapes one agent and proves it with a run (graph or chat, inspector, trace) | **P8** | P4 hub, P1 table, or P3 form as the studio |
 
 **Multi-screen features:** compose a chain (e.g. ops module = P1 → P2; catalog = P1 → P2 + P3 routes). One job per screen.
 
@@ -96,11 +97,12 @@ Full tree: [overlays-decision-tree](overlays-decision-tree.md).
 | “Module settings” | P5; comfortable; search if >~15 entries |
 | “Import file / batch” | P1 header action → drawer/dialog preview → progress; P6 if heavy — flow: [export-import-print](export-import-print.md#import) |
 | “Comments on record” | P2 + side panel/rail — [collaboration-surfaces](collaboration-surfaces.md) |
+| “Author an agent, run it, inspect the trace” | **P8** graph or chat; compact panes; catalog is a separate P1 |
 
 ## 9. Ambiguous context
 
 1. Match a **sibling screen** with the same job in the product.  
 2. If still unclear, ask only: primary job, browse vs process queue, create length (short/long).  
-3. Do not invent a new pattern when P1–P7 + overlay tree covers it.
+3. Do not invent a new pattern when P1–P8 + overlay tree covers it.
 
 Recipes: [page-templates](page-templates.md). Tables: [data-tables-density](data-tables-density.md).

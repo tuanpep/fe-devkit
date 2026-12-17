@@ -20,7 +20,7 @@ Persistent frame around routed pages:
 | Banner / global header (product switch, user)             |
 +----------+-----------------------------------------------+
 | Primary  | Main content area                             |
-| nav      | (page templates P1–P7 live here)              |
+| nav      | (page templates P1–P8 live here)              |
 |          |                                               |
 +----------+-----------------------------------------------+
 ```
@@ -144,6 +144,7 @@ Headers sit **closer** to their content than to the previous section’s content
 | P4 Workbench | Role-oriented hub modules and shortcuts; define responsive arrangement |
 | P5 Settings | Nav column + content column; search in nav when deep |
 | P6/P7 Result/Exception | Narrow centered column acceptable |
+| P8 Studio | Shell stays fixed. Canvas or chat, inspector, and run dock each scroll inside the pane. [page-templates](page-templates.md) § P8 |
 
 Templates: [page-templates](page-templates.md).
 
@@ -153,7 +154,8 @@ Templates: [page-templates](page-templates.md).
 | ----- | ------ |
 | Whole page horizontal scroll for wide tables | Inner table region scroll |
 | Hiding primary action only in collapsed nav | Expose on page header |
-| Three panes on phone | Route-based detail |
+| Three panes on a phone for master–detail triage | Route-based detail |
+| Studio panes as extra pages on a wide screen | Keep graph or chat, inspector, and run dock in one viewport. On a narrow viewport, inspector and run dock become drawers over the canvas, with the same URL selection |
 | Sticky everything | Sticky toolbar OR table header—not unlabeled sticky stacks |
 
 ## Layout review checklist

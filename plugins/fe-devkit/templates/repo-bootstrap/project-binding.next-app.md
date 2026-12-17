@@ -25,6 +25,7 @@ Replace any row the repo does not use. Do not add Nx, `src/`, or `features/<slic
 | Env module | the one file the repo already has (`app/env.ts` or `lib/env.ts`) |
 | Import alias | `@/` |
 | Do not add | `src/`, `pages/`, `packages/`, root `components/`, `hooks/`, `services/`, `middleware.ts` on Next.js 16+ |
+| Product | Agents-factory console. Shape: `fe-next` `references/principles.md`. Studio screen: `fe-ui` P8 |
 
 ## Commands
 
@@ -74,6 +75,7 @@ If a script is missing, use the script the repo already has. Do not invent one.
 | Parsers | `modules/<feature>/lib/search-params.ts` |
 | History | `replace` while editing filters |
 | Write door | feature `actions.ts`; `app/api` only for non-React clients |
+| Editor session | `modules/<feature>/lib/editor-session.ts` for the open studio draft and run buffer only. Saved definitions stay in Query |
 
 ## Forms (`fe-forms`)
 

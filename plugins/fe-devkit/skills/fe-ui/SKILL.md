@@ -5,7 +5,8 @@ description: >-
   layout grid, navigation, templates, global rules). Page templates, tables,
   forms, overlays, feedback, spacing tiers, color budget and contrast, a11y,
   microcopy, motion, layout
-  regions. Use for admin list/detail/form screens, P1–P7, or layout/density/
+  regions. Use for console-admin list/detail/form screens, the agent studio
+  workspace (P8), P1–P8, or layout/density/
   overlay choice from a feature brief. Library-neutral pattern names; map
   tokens in per-repo project binding (references/project-binding.md). Audit
   existing UI with fe-ui-review.
@@ -13,20 +14,20 @@ description: >-
 
 # fe-ui
 
-**Scope:** signed-in, task-heavy, data-dense apps. Not marketing or consumer landings.
+**Scope:** signed-in console admin. The intended product is the studio for an agents factory: catalogs around one workspace where an operator shapes an agent and proves it with a run. Not marketing or consumer landings.
 
 **Spec:** Ant `docs/spec/*`. Start at Design workflow ([context-to-choices](references/context-to-choices.md)). Values/layout/spacing: [ant-design-deep](references/ant-design-deep.md), [spacing-hierarchy](references/spacing-hierarchy.md). Slugs: [ant-spec-index](references/ant-spec-index.md).
 
 **Boundary:** design language and UX only. No UI kit, framework package, or repo layout. Map patterns in a per-product **project binding** skill.
 
-**Hard mode — before layout or components:** (1) one P1–P7, (2) one primary user job, (3) spacing tier T0/T1/T2 per region. State job + P# + surface + density first. Read the matching ref before layout or copy.
+**Hard mode — before layout or components:** (1) one P1–P8, (2) one primary user job, (3) spacing tier T0/T1/T2 per region. State job + P# + surface + density first. Read the matching ref before layout or copy. P8's job is shape and prove one agent, including the live run.
 
 ## Read by task
 
 | Task | Reference |
 | ---- | --------- |
 | Feature brief → choices | [context-to-choices](references/context-to-choices.md) |
-| Pattern IDs (P1–P7) | [pattern-vocabulary](references/pattern-vocabulary.md) |
+| Pattern IDs (P1–P8) | [pattern-vocabulary](references/pattern-vocabulary.md) |
 | Page recipes | [page-templates](references/page-templates.md) |
 | Layout: shell, grid, regions, scroll | [layout-design](references/layout-design.md) |
 | Tables and density | [data-tables-density](references/data-tables-density.md) |
@@ -79,7 +80,7 @@ Use before debating pixels. Extended steps and token map: [spacing-hierarchy](re
 
 Do not open the full Ant playbook on every screen.
 
-1. **Context → choices** — [context-to-choices](references/context-to-choices.md): job, P#, surface, density, filters. **P2:** pick sub-template **P2a–P2d** in [page-templates](references/page-templates.md). Then [pattern-vocabulary](references/pattern-vocabulary.md). Do not mix list + edit + decide on one screen.
+1. **Context → choices** — [context-to-choices](references/context-to-choices.md): job, P#, surface, density, filters. **P2:** pick sub-template **P2a–P2d** in [page-templates](references/page-templates.md). **P8:** name graph or chat mode. Then [pattern-vocabulary](references/pattern-vocabulary.md). Keep list, edit, and decide on separate routes. P8 already includes the live run with the agent being shaped. The catalog stays on its own route.
 2. **Layout** — [layout-design](references/layout-design.md) (shell, columns, scroll) + grid notes in [ant-design-deep](references/ant-design-deep.md).
 3. **Surface** — [overlays-decision-tree](references/overlays-decision-tree.md).
 4. **Find data** — [search-and-filters](references/search-and-filters.md). Skip heavy filters on a fixed work queue.
@@ -138,6 +139,7 @@ Ant values: [ant-design-deep](references/ant-design-deep.md), [principles-matrix
 | Marketing hero in the app shell | [page-templates](references/page-templates.md) |
 | Primary entity only in a modal | [overlays-decision-tree](references/overlays-decision-tree.md) |
 | List + edit + decide on one screen | [page-templates](references/page-templates.md) |
+| Agent catalog, eval table, or settings form inside the studio | [page-templates](references/page-templates.md) § P8 |
 | Airy cards + dense table on one page | [spacing-hierarchy](references/spacing-hierarchy.md), [data-tables-density](references/data-tables-density.md) |
 | Cards/shadows for grouping | [visual-foundations](references/visual-foundations.md) |
 | Every filter/field visible by default | [forms-validation-ux](references/forms-validation-ux.md), [search-and-filters](references/search-and-filters.md) |

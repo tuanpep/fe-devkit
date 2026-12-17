@@ -17,7 +17,7 @@ Binding: [repo-binding](../fe-kit/references/repo-binding-template.md#data-sync-
 1. **Server is truth** — optimistic only for reversible, low-conflict edits on records the user owns. Status transitions, money, permissions: pessimistic ([optimistic-updates](references/optimistic-updates.md)).
 2. **Every optimistic write has a rollback and an invalidate on settle** — per-row pending, never a global spinner ([optimistic-updates](references/optimistic-updates.md)).
 3. **Never silently overwrite** — send a version/ETag, handle 409/412 with a visible choice ([conflicts-and-concurrency](references/conflicts-and-concurrency.md)).
-4. **Pick the cheapest transport** — focus refetch, then polling, then SSE, then WebSocket. Events invalidate query keys. They do not own state ([polling-and-realtime](references/polling-and-realtime.md)).
+4. **Pick the cheapest transport** — focus refetch, then polling, then SSE, then WebSocket. Events invalidate query keys. They do not own state ([polling-and-realtime](references/polling-and-realtime.md)). A studio run is the exception: tokens stay in the editor-session buffer until the run settles, then the run query is invalidated (`@fe-next` [principles](../fe-next/references/principles.md)).
 5. **Retry by error class** — use [offline-and-retry](references/offline-and-retry.md) for transient failures; `@fe-session` owns [401 replay](../fe-session/references/session-expiry-and-reauth.md#retry-rules).
 6. **Cleanup is part of the feature** — unmount, logout, and tenant switch close timers and sockets ([polling-and-realtime](references/polling-and-realtime.md)).
 

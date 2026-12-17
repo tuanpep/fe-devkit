@@ -1,7 +1,7 @@
 ---
 name: fe-kit
 description: >-
-  Hub for FE DevKit. Routes a normal Next.js App Router repo to fe-next, and
+  Hub for FE DevKit. Routes the Next.js agents-factory console to fe-next, and
   enterprise or other React apps through fe-architecture, fe-ui, fe-ui-review,
   fe-testing, fe-forms, fe-i18n, fe-security, fe-performance, fe-errors,
   fe-observability, fe-flags, fe-naming, fe-mantine, fe-components, fe-url-state,
@@ -23,7 +23,8 @@ Catalog, coverage, out of scope: [kit-catalog](references/kit-catalog.md). Exter
 
 | Task | Skill | Entry if not task table |
 | ---- | ----- | ----------------------- |
-| Next.js App Router placement (`next` and no `nx`) | `@fe-next` | `SKILL.md` → task table |
+| Next.js App Router placement (`next` and no `nx`) | `@fe-next` | `SKILL.md` → [principles](../fe-next/references/principles.md), then the task table |
+| Studio / console workspace UX | `@fe-ui` | [page-templates](../fe-ui/references/page-templates.md) § P8, [navigation-admin-ia](../fe-ui/references/navigation-admin-ia.md) |
 | Structure, queries, Nx, MF | `@fe-architecture` | `SKILL.md` → task table. Skip when profile is `next-app` |
 | Task-UI / admin screen UX (implement) | `@fe-ui` | Design workflow (`context-to-choices`). Map components from binding (Mantine or Ant), not from an Ant import |
 | Ant spec slug lookup | `@fe-ui` | `references/ant-spec-index.md` |

@@ -47,6 +47,28 @@ Primary IA is **list routes**, not settings:
 
 Avoid burying main queue under settings nav.
 
+## Agents factory console
+
+The signed-in shell for the studio. Nouns, in this order unless binding renames them:
+
+| Nav item | Lands on |
+| -------- | -------- |
+| Home | P4 shortcuts into the catalogs. Optional when the catalog is the landing page. |
+| Agents | P1 catalog, then P8 at the agent route |
+| Tools | P1 catalog |
+| Knowledge | P1 catalog |
+| Runs | P1 of settled runs. A row opens the trace, or P8 with that run selected |
+| Evals | P1, then dataset or experiment detail |
+| Settings | P5 |
+
+The workspace switcher sits in the global header. Tenant behavior: `@fe-session`.
+
+Omit a noun the role cannot use. The studio is a destination under Agents, not a section of Settings.
+
+**Deep link:** a URL with agent id, `mode`, selected node, and run id opens those panes directly. The operator can tell where they are without starting from Home.
+
+Placement of routes and the client island: `@fe-next` [principles](../../fe-next/references/principles.md). Regions: [page-templates](page-templates.md) § P8.
+
 ## Deep linking
 
 - Shareable list state in URL when support needs reproduction.

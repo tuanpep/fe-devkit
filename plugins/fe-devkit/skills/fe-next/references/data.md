@@ -7,6 +7,7 @@
 | Route params, cookies, headers | Async server child under Suspense in the page |
 | List filters, sort, page, tab | URL state. `nuqs` parsers in `modules/<feature>/lib/search-params.ts` when `nuqs` is installed; otherwise `@fe-url-state` |
 | Read after hydration | TanStack Query. `queryFn` calls the repo's one fetch helper or a route URL |
+| Unsaved studio draft, undo, open run tokens | Editor session inside the workspace island ([principles](principles.md)). Not Query, not a second copy of the saved agent |
 | Persisted mutation | [Write door](#write-door) |
 
 ## Write door
@@ -29,12 +30,15 @@ Both parse with the same Zod schema, check auth, then perform I/O.
 | Store | For |
 | --- | --- |
 | URL (`nuqs` or the binding adapter) | Shareable filters |
-| `useState` / the form library | Drafts and ephemeral UI |
-| Query | Server-backed reads |
+| `useState` / the form library | Field drafts on catalog forms, ephemeral UI |
+| Editor session (`lib/editor-session.ts`) | Studio draft and the open run buffer only |
+| Query | Server-backed reads, including a run after it settles |
 | Locale cookie | Locale only |
 
-No Redux, Zustand, or a second Query client unless binding already uses one.
+No app-wide Redux or Zustand, and no second Query client, unless binding already uses one. The editor session is not that store: it mounts with the studio island and drops on leave. A draft that must survive refresh is saved through the write door.
 
 ## Server fetch
 
 Await independent reads in parallel. Missing data calls `notFound()` rather than throwing. Do not round-trip a Route Handler from a Server Component to read data the server can load directly. Fresh request data stays inside a Suspense boundary; do not mark that subtree `"use cache"`.
+
+Open run tokens are a stream into the editor session. Invalidate the run query when the run settles. Transport and cleanup: `@fe-data-sync`.

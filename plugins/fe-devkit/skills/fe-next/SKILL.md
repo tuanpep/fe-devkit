@@ -1,18 +1,19 @@
 ---
 name: fe-next
 description: >-
-  Placement for a normal Next.js App Router product app: thin app/ routes,
-  modules/<feature> screens and lib, shared lib/, next-intl, TanStack Query,
-  URL search state, Zod forms, Vitest, and Playwright. Use when the repo
-  depends on next and is not an Nx workspace — adding routes, screens, server
-  actions, copy, or moving files. Binding profile next-app. Hub fe-kit.
+  Placement for a Next.js App Router console (agents-factory studio): thin
+  app/ routes, modules/<feature> for factory capabilities, one client island
+  for the agent workspace, next-intl, TanStack Query, URL search state, Zod
+  forms, Vitest, and Playwright. Use when the repo depends on next and is not
+  an Nx workspace — adding routes, the studio, server actions, copy, or moving
+  files. Binding profile next-app. Hub fe-kit.
 ---
 
-# Next.js product app
+# Next.js console
 
-Default profile for a **single Next.js App Router repo** (the shape of a normal product frontend). Enterprise Nx / Module Federation / `features/<slice>/{api,data,domain,ui}` applies only when binding says `enterprise-slices` or the repo has `nx`.
+Default profile for a **single Next.js App Router console**: the studio for an agents factory, plus the catalogs and settings around it. Principles: [principles](references/principles.md). Enterprise Nx / Module Federation / `features/<slice>/{api,data,domain,ui}` applies only when binding says `enterprise-slices` or the repo has `nx`.
 
-**Paths win in this order:** repo `AGENTS.md` → `.cursor/skills/project-binding.md` → this skill. If two kit docs disagree on a `next-app` path, [placement](references/placement.md) wins.
+**Paths win in this order:** repo `AGENTS.md` → `.cursor/skills/project-binding.md` → this skill. If two kit docs disagree on a `next-app` path, [placement](references/placement.md) wins. If they disagree on the studio shape (client island, editor session, run stream), [principles](references/principles.md) wins.
 
 Read the installed Next docs before using framework APIs: `node_modules/next/dist/docs/` (see root `AGENTS.md` when Next wrote one). This skill owns **where code goes**, not Next version trivia.
 
@@ -20,13 +21,14 @@ Read the installed Next docs before using framework APIs: `node_modules/next/dis
 
 1. Confirm `next` is in `package.json` and `nx` is not. If `nx` is present, stop and use `@fe-architecture`.
 2. Read binding. Worked defaults: [project-binding.next-app.md](../../templates/repo-bootstrap/project-binding.next-app.md).
-3. Read [placement](references/placement.md) once per task, then only the row below.
+3. Read [principles](references/principles.md) and [placement](references/placement.md) once per task, then only the row below.
 
 ## Task routing
 
 | Task | Read |
 | ---- | ---- |
 | New route or page | [layout](references/layout.md), [i18n](references/i18n.md) |
+| Studio workspace (canvas, inspector, run) | [principles](references/principles.md), [boundaries](references/boundaries.md), [data](references/data.md), `@fe-ui` P8 |
 | New feature module | [slicing](references/slicing.md), [layout](references/layout.md), [boundaries](references/boundaries.md) |
 | List + URL filters | [data](references/data.md), `@fe-url-state` |
 | Form + validation | [forms](references/forms.md), `@fe-forms` |

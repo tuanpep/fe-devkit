@@ -4,7 +4,7 @@
 
 | Input | Why |
 | ----- | --- |
-| Screen name / route / user job | Classify P1–P7 (+ P2a–P2d when P2) |
+| Screen name / route / user job | Classify P1–P8 (+ P2a–P2d when P2, graph or chat when P8) |
 | In-scope vs out-of-scope | Prevent scope creep |
 | Sibling reference screen (if any) | Familiarity principle |
 | Product/domain constraints | No invented rules |

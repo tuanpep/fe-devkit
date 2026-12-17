@@ -2,7 +2,7 @@
   "name": "fe-devkit",
   "displayName": "FE DevKit",
   "version": "0.8.0",
-  "description": "Agent kit for a normal Next.js App Router product app (fe-next), plus enterprise slices, admin UX and redesign, design tokens, architecture, testing, API contracts, data sync, sessions, and upgrades. 22 skills. One repo-binding template per profile.",
+  "description": "Agent kit for a Next.js App Router console: the agents-factory studio (fe-next principles, fe-ui P8), plus enterprise slices, admin UX and redesign, design tokens, architecture, testing, API contracts, data sync, sessions, and upgrades. 22 skills. One repo-binding template per profile.",
   "author": {
     "name": "fe-devkit"
   },

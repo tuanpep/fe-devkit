@@ -1,6 +1,6 @@
 # Placement (authority for `next-app`)
 
-If another kit doc disagrees on a path in a Next.js product app, this file wins. Repo binding still overrides this file.
+Product shape: [principles](principles.md). If another kit doc disagrees on a path in this console, this file wins. Repo binding still overrides this file.
 
 ## Decision tree
 
@@ -8,7 +8,8 @@ If another kit doc disagrees on a path in a Next.js product app, this file wins.
 New code?
 ├─ URL, layout, loading, error, not-found → app/
 ├─ User-visible copy → messages/<locale>.json (every shipped locale)
-├─ Interactive screen → modules/<feature>/components/  ("use client" on the screen)
+├─ Catalog screen (list, form, settings) → modules/<feature>/components/  ("use client" on that screen)
+├─ Studio workspace → modules/<feature>/components/  (one client island; [principles](principles.md))
 ├─ Pure rules, parsers, schemas, fixtures → modules/<feature>/lib/
 ├─ Server mutation for that feature → modules/<feature>/actions.ts
 ├─ Shared UI with plain props only → modules/ui/components/
@@ -36,7 +37,7 @@ Do not add `index.ts` barrels under `modules/` unless that folder already has on
 
 ## Never add
 
-`src/`, `pages/` (Pages Router), `packages/`, `common/`, `shared/`, root `components/`, root `hooks/`, root `actions/`, `middleware.ts` on Next.js 16+ (use root `proxy.ts` only when the app needs request interception), a `[locale]` segment when binding uses a locale cookie, a second HTTP client, a second `QueryClient`, Redux, or Zustand.
+`src/`, `pages/` (Pages Router), `packages/`, `common/`, `shared/`, root `components/`, root `hooks/`, root `actions/`, `middleware.ts` on Next.js 16+ (use root `proxy.ts` only when the app needs request interception), a `[locale]` segment when binding uses a locale cookie, a second HTTP client, a second `QueryClient`, or an app-wide store (Redux, Zustand). A feature-local editor session is allowed only as [principles](principles.md) describes.
 
 Feature folders are kebab-case and name the product capability (`modules/profile/`), not the URL word when they differ. Dynamic segments name the id (`[projectId]`, `[profileId]`).
 
@@ -45,6 +46,7 @@ Feature folders are kebab-case and name the product capability (`modules/profile
 | Pattern | Fix |
 | --- | --- |
 | Domain logic or forms in `app/**/page.tsx` | Thin page + `modules/<feature>/components/` screen |
+| Studio UI under `app/(console)/agents/[agentId]/_components` when runs or evals also render it | `modules/agents/components/` |
 | Layout as the only auth check | Page, action, and route each check |
 | Feature imports another feature | Share a type or helper from `lib/`, or compose in `app/` |
 | Same write in an action and a route handler | One write door ([data](data.md)) |
