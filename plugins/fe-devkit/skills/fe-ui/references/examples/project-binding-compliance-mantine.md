@@ -51,6 +51,9 @@ Unlayered component imports prevent unlayered shell resets from automatically ou
 
 Design language: [spacing-hierarchy](../spacing-hierarchy.md) (T0/T1/T2). Tokens: `ui/theme/complianceAntdTokens.ts` (regenerate via `scripts/generate-antd-tokens.mjs`).
 
+
+These values are sample theme overrides, not Mantine defaults. Mantine's [spacing variables](https://mantine.dev/styles/css-variables/#spacing-variables) come from the active theme.
+
 | fe-ui tier | Ant scalar | Mantine `theme.spacing` | Typical compliance usage |
 | ---------- | ---------- | ------------------------- | ------------------------ |
 | T0 | `paddingXS` (8) | `xs` | `Stack`/`Group` in toolbar, filters, in-card rows |
@@ -87,7 +90,7 @@ Canonical region stacks for catalog CRUD. Criteria: `@fe-ui` [page-templates](..
 | -- | ------- | ------------ |
 | **R1** | List / queue (P1) | `ComplianceLayout` → `CompliancePageHeader` (title + module actions; create leftmost among positives) → optional context strip (status/scope) → `ListToolbar` → `ComplianceResultRegion` + `ComplianceQueryResults` → table (bounded scroll) |
 | **R2** | Object detail (P2) | `ComplianceLayout` → `ComplianceDetailPageFrame` wide → `ComplianceBackAction` → detail header (id + status + trailing actions) → `ComplianceDetailSection` stack (T2 between) |
-| **R3** | Detail + rail (P2x) | `ComplianceRecordDetailPageShell` only when exchange/comments rail is in product scope (non-draft case, explanations) |
+| **R3** | Detail + optional rail (P2 subtype chosen by job) | `ComplianceRecordDetailPageShell` only when exchange/comments rail is in product scope (non-draft case, explanations) |
 | **R4** | Form create/edit (P3) | `ComplianceLayout` → `ComplianceFormPageFrame` (`backAction` + `title` T0; body T1) → sections (T2) → `ComplianceFormActions`; dirty-back confirm on long creates/edits |
 | **R5** | Nested queue on detail | Inside `ComplianceDetailSection`: stacked `ListToolbar` → `ComplianceQueryResults` + table; section create CTA in section `actions` |
 | **X1** | Create workbench | Order create: sticky header (back + title + Save draft/Submit), scroll body, full width (same as R4); dirty-back confirm |
@@ -103,7 +106,7 @@ Canonical region stacks for catalog CRUD. Criteria: `@fe-ui` [page-templates](..
 | ---------- | --------------- | ----------------- |
 | P1 list + toolbar | `ui/layout/ListToolbar.tsx`, `CompliancePageHeader` | `Group`, `Stack`, `TextInput` |
 | P2 detail frame | `ComplianceDetailPageFrame` in `ComplianceRecordExchangeLayout.tsx` | full-width SSOT (`wide`/`narrow` both `max-w-full`) |
-| P2x detail + rail | `ComplianceRecordDetailPageShell` | split + exchange rail |
+| P2 detail + optional rail | `ComplianceRecordDetailPageShell` | Product-specific shell variant, not a separate UX subtype |
 | P3 form frame | `ComplianceFormPageFrame` in `ComplianceRecordExchangeLayout.tsx` | `compliancePageFrameStyle` |
 | Data table | `ui/display/table/ComplianceDataTable.tsx` → `DataTable.tsx` | `Table`, `Pagination`, `Select`, `Loader` |
 | Table header chrome | Theme `Table` `th` + `COMPLIANCE_TABLE_HEADER_*` in `complianceTable.ts` | `fw` 600, `sm`, muted `#f9fafb`, sentence case; `ComplianceServerSortHeader` / sort buttons must match |

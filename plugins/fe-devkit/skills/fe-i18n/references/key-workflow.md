@@ -20,7 +20,7 @@ Binding defines the library and the file layout. On profile `next-app` with `nex
 | Module-level `empty.noResults` | Copy-paste empty state per list |
 | Feature-specific only when meaning differs | “Delete” vs “Remove” without product reason |
 
-Pick **one** verb for primary save per module ([fe-forms](../../fe-forms/SKILL.md) copy).
+Pick **one** verb for primary save per module ([fe-ui microcopy](../../fe-ui/references/microcopy-voice.md)).
 
 ## Namespaces
 

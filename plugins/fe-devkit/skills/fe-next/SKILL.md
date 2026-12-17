@@ -37,7 +37,7 @@ Read the installed Next docs before using framework APIs: `node_modules/next/dis
 | Tests | [testing](references/testing.md), `@fe-testing` |
 | Screen UX (density, empty, forms) | `@fe-ui` patterns; map widgets from binding, not from Ant imports |
 | Mantine props | `@fe-mantine` when `@mantine/*` is installed |
-| Git | `@fe-git-workflow` |
+| Git | Repository Git policy / `AGENTS.md` |
 
 ## Stack the profile expects
 

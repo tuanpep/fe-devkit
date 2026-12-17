@@ -18,7 +18,7 @@ Document every new script in binding **third-party / CSP** section.
 
 ## Module Federation
 
-Remotes are same trust tier as shell code supply chain — pin versions, verify remote URL in binding ([nx-and-mf](../../fe-architecture/references/nx-and-mf.md)).
+Remotes are same trust tier as shell code supply chain — pin versions, verify remote URL in binding ([nx-and-mf](../../fe-architecture/references/nx-and-mf.md)). Analytics and session-replay vendor scripts load only after consent: `@fe-observability` [consent-and-privacy](../../fe-observability/references/consent-and-privacy.md). Dependency licensing, audit, install-script and override policy: `@fe-upgrades` [dependency-policy](../../fe-upgrades/references/dependency-policy.md#supply-chain).
 
 ## `postMessage` ([OWASP HTML5](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html))
 
@@ -36,7 +36,8 @@ function onMessage(event: MessageEvent) {
 }
 ```
 
-- Exact origin match — no substring `indexOf`.
+- Exact origin match - no substring `indexOf`.
+- When expecting a particular iframe or popup, also compare `event.source` to its window; origin alone does not identify the sender.
 - Schema-validate `event.data` (discriminated union / zod per binding).
 - Remove listener on unmount.
 

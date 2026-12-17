@@ -14,6 +14,8 @@ Canonical names aligned with Ant [overview](https://ant.design/docs/spec/overvie
 | P6 | **Result** | Post-submit clarity | Outcome, next step CTA |
 | P7 | **Exception** | Failure recovery | Reason, fix, escape hatch |
 
+**P4 is not triage:** sustained list+detail → P1+P2 or [layout-design](layout-design.md), not a workbench hub.
+
 ## State dimensions (orthogonal to page type)
 
 | Dimension | Values |
@@ -39,7 +41,7 @@ Canonical names aligned with Ant [overview](https://ant.design/docs/spec/overvie
 | **Operational module** | P1 + P2 + dialogs (P3 fragments) |
 | **Catalog admin** | P1 + P2 + P3 + deactivate confirm |
 | **Collaboration rail** | P2 + side panel (comments, exchange) |
-| **Import/export** | P1 header menus + progress dialog + preview |
+| **Import/export** | P1 header menus + progress dialog + preview — [export-import-print](export-import-print.md) |
 
 ## P2 detail sub-templates (Ant detail-page)
 

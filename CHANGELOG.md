@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.7.0 — 2026-12-03
+## 0.8.0 - 2026-12-17
+
+- Aligned with **dx-fe-devkit v0.8.0** while keeping the Next.js App Router default: profile `next-app`, `@fe-next`, and `templates/repo-bootstrap/project-binding.next-app.md` stay first-class.
+- Design skills are **fe-ui**, **fe-ui-review**, and **fe-tokens** (renamed from dx-ui / dx-ui-review / dx-tokens). Content updated with redesign mode, flow discovery, behavior contract, color contrast, WCAG 2.2, ARIA patterns, and scorecard dimension 16.
+- New skills: **fe-tokens**, **fe-components**, **fe-api-contract**, **fe-data-sync**, **fe-errors**, **fe-flags**, **fe-observability**, **fe-session**, and **fe-upgrades**.
+- Removed the bundled **fe-git-workflow** skill. Git policy stays in each repository's own `AGENTS.md` / instructions.
+- Expanded guidance for i18n date/time zones, large tables and forms, import/export/print, architecture decision records, visual regression, and consent-gated product events.
+- **fe-kit** routing, kit catalog, stack profiles, verify matrix, and binding templates updated. This release includes 22 skills.
+
+## 0.7.0 - 2026-12-03
 
 - Plugin id is **fe-devkit**. Design skills are **fe-ui** and **fe-ui-review**.
 - Install path is `plugins/fe-devkit/`. Local link scripts copy to `~/.cursor/plugins/local/fe-devkit`.

@@ -1,13 +1,5 @@
 # API errors → UI
 
-Map in `data/` or `domain/` — never raw HTTP text in `ui/`. UX patterns: [fe-ui feedback-states](../../fe-ui/references/feedback-states.md).
+Map in `data/` or `domain/` — never raw HTTP text in `ui/`. UX patterns: [fe-ui feedback-states](../../fe-ui/references/feedback-states.md). Channel selection, boundaries, correlation: `@fe-errors` [api-to-ux](../../fe-errors/references/api-to-ux.md).
 
-| HTTP | UI pattern |
-| ---- | ---------- |
-| 400 validation | Inline field errors |
-| 403 | Permission empty state |
-| 404 | Not found region |
-| 409 / conflict | Banner + retry |
-| 5xx | Toast + preserve form draft |
-
-Binding: error envelope / problem+json shape.
+Normalize the bound error envelope or Problem Details shape before passing a typed error to the feature. Keep field mapping with `@fe-forms`; let `@fe-errors` own the surface, retry eligibility and stale-cache behavior. A status code alone is not permission to retry a mutation. Envelope and RFC 9457 normalization: `@fe-api-contract` [errors-and-problem-details](../../fe-api-contract/references/errors-and-problem-details.md).

@@ -6,6 +6,8 @@ The default target is a **normal Next.js App Router product app**: thin `app/` r
 
 **Hub:** `@fe-kit` · **Next.js placement:** `@fe-next` · [kit catalog](plugins/fe-devkit/skills/fe-kit/references/kit-catalog.md)
 
+**22 skills**, aligned with **dx-fe-devkit v0.8.0** while keeping the Next.js App Router default (`fe-next`): architecture, design language (`fe-ui`, `fe-ui-review`, `fe-tokens`), testing, forms, i18n, security, performance, errors, observability, flags, naming, Mantine components, URL state, API contracts, data sync, sessions, and upgrades.
+
 ## Use on a Next.js repo
 
 1. Install the plugin (below).

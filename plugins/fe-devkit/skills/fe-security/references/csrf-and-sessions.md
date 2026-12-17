@@ -22,6 +22,8 @@ FE must use the **shared API client** so every POST/PUT/PATCH/DELETE includes th
 - [ ] Login and logout are state-changing — include CSRF when binding says so
 - [ ] File upload via cookie auth includes same protections (multipart + header)
 
+Logout, idle timeout, and cross-tab session UX: `@fe-session` [logout](../../fe-session/references/logout.md).
+
 ## Safe methods
 
 Do not perform deletes or state changes via GET query links (emails, crawlers).
@@ -32,4 +34,4 @@ Pure bearer token in `Authorization` with **no** auth cookies: CSRF class differ
 
 ## Server pairing
 
-FE checklist is insufficient without backend validation of token + session binding ([OWASP CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Request_Forgery_Prevention_Cheat_Sheet.html)).
+FE checklist is insufficient without backend validation of token + session binding ([OWASP CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)). A custom-header defense also requires the server to reject requests missing the header and restrict credentialed CORS to trusted origins; sending a header alone is not protection. Never derive mutation methods or destinations directly from untrusted URL input.

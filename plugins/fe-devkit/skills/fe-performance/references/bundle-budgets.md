@@ -6,7 +6,7 @@ Splitting strategy: [code-splitting](../../fe-architecture/references/code-split
 
 | Type | Example limit (set in binding) | Enforced by |
 | ---- | ------------------------------ | ----------- |
-| Initial JS (gzip/brotli) | e.g. 150–250 KB critical path | CI size action / webpack `performance` hints |
+| Initial JS (gzip/brotli) | e.g. 150–250 KB critical path | Bound CI size check that measures the selected compression |
 | Per-route async chunk | Heaviest list page | Build report diff on PR |
 | Third-party script count | Chat + maps documented | Lighthouse `resource-summary` |
 | Lab LCP / CLS | p75-aligned caps | Lighthouse CI assertions |
@@ -23,7 +23,7 @@ Numbers are **repo-specific** — start from median + buffer ([measurement-workf
 | Dates & i18n | One library policy; locale chunks async if large |
 | Lodash / utilities | Import single functions, not whole package |
 | Icons | Subset or generated sprite — avoid importing entire icon set in shell |
-| Dev-only | Strip via build define; never ship Storybook tools |
+| Dev-only | Strip via build define; never ship Storybook tools. Storybook is a separate build — `@fe-tokens` [storybook-contract](../../fe-tokens/references/storybook-contract.md) |
 
 ## PR review signals
 

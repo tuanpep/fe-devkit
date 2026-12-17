@@ -42,7 +42,7 @@ Package manager: `packageManager` in `package.json`, else `bun` when `bun.lock` 
 
 If a script is missing, use the script the repo already has. Do not invent one.
 
-## Git (`fe-git-workflow`)
+## Git (repository Git policy / `AGENTS.md`)
 
 | Field | Value |
 | ----- | ----- |

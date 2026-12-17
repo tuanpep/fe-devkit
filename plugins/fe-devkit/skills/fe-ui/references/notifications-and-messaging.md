@@ -12,6 +12,7 @@ How to surface outcomes without stealing focus from operational work.
 - **&gt;2s** operations: loading + cancel option.
 - Important **failure**: dialog over 3s message.
 - Omit success toast when outcome is already visible.
+- Session warnings are dialogs, not toasts: `@fe-session`.
 
 ## Channel taxonomy
 
@@ -22,6 +23,8 @@ How to surface outcomes without stealing focus from operational work.
 | **Toast / flag** | No | Auto-dismiss 3–8s | Save succeeded, background job queued |
 | **Modal** | Yes | Until dismissed | Confirm destroy, blocking error needing decision |
 | **Empty / error region** | In content area | Until state changes | List fetch failed—[feedback-states](feedback-states.md) |
+
+Exception: **undo toasts** stay ≈8–10s and pause while hovered or focused ([keyboard-and-power-use](keyboard-and-power-use.md) § Undo vs confirm).
 
 ## Decision tree
 

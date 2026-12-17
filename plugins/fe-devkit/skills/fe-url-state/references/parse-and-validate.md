@@ -15,9 +15,9 @@ raw URLSearchParams / Record<string, unknown>
 
 - **Defaults for omissions** — missing `page` → `1`; missing `sort` → binding default.
 - **Clamp** — `page >= 1`, `pageSize` in allowlist from binding.
-- **Strip unknown keys** — `.strict()` or explicit pick; never spread raw params into API calls.
+- **Ignore unknown keys on read** by picking owned keys; `.strict()` rejects rather than strips unknown keys. Preserve unrelated URL keys on writes, and never spread raw params into API calls.
 - **Arrays** — repeated keys `tag=a&tag=b` vs comma-separated: pick **one** convention per repo in binding.
-- **Dates** — ISO date strings only; reject invalid; timezone per binding (`fe-forms` date policy).
+- **Dates** — ISO date strings only; reject invalid. Calendar filters are date-only `YYYY-MM-DD`; zone conversion belongs in the request mapper (`@fe-i18n` [datetime-and-timezones](../../fe-i18n/references/datetime-and-timezones.md) § Filters & ranges).
 - **Enums** — `z.enum([...])` for sort direction, status filters aligned with API.
 
 ## Example (illustration)
@@ -39,15 +39,16 @@ export type OrderListSearch = z.infer<typeof orderListSearchSchema>;
 export function parseOrderListSearch(
   input: Record<string, unknown>,
 ): OrderListSearch {
-  return orderListSearchSchema.parse(input);
+  const parsed = orderListSearchSchema.safeParse(input);
+  return parsed.success ? parsed.data : orderListSearchSchema.parse({});
 }
 ```
 
-Use `safeParse` when you need a fallback screen + toast instead of throw (product choice).
+This example falls back to the complete default view on invalid input. If the binding preserves valid fields individually or requires a recoverable invalid-link screen, implement and test that policy explicitly. Never let malformed input throw out of the route by accident.
 
 ## Serialization
 
-Symmetric **parse** + **serialize** functions in `domain/` keep tests and share-link helpers consistent. Do not hand-build query strings in multiple components.
+Symmetric **parse** + **serialize** functions in `domain/` keep tests and share-link helpers consistent. Do not hand-build query strings in multiple components. Mapping validated list params to wire params: `@fe-api-contract` [list-conventions](../../fe-api-contract/references/list-conventions.md).
 
 ## TanStack Router
 

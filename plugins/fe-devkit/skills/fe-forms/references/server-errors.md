@@ -9,10 +9,10 @@ One function per API error contract — e.g. `mapValidationErrors(payload): Fiel
 | API shape | Map to |
 | --------- | ------ |
 | `{ fieldErrors: { name: message } }` | RHF field `name` (camelCase per binding) |
-| RFC 7807 `errors[]` with `field` | Normalize keys |
+| RFC 9457 (formerly RFC 7807) problem details with a custom `errors[]` extension carrying `field` | Normalize keys |
 | Non-field `detail` / `message` | `root` error |
 
-Implement in `api/` or `domain/` (pure map); call from form `onSubmit` in `ui/`.
+Implement in `api/` or `domain/` (pure map); call from form `onSubmit` in `ui/`. RFC 9457 `errors[]` / JSON Pointer → field-name mapping: `@fe-api-contract` [errors-and-problem-details](../../fe-api-contract/references/errors-and-problem-details.md).
 
 ## React Hook Form
 
@@ -20,9 +20,9 @@ Implement in `api/` or `domain/` (pure map); call from form `onSubmit` in `ui/`.
 | ----------- | --- |
 | Field invalid | `setError(name, { type: 'server', message }, { shouldFocus: i === 0 })` |
 | Global failure | `setError('root.server', { type: 'server', message })` |
-| Network / 500 | `setError('root.server', { message: t('errors.network') })` |
+| Network / 500, auth, retry | Follow [transport and UX channel policy](../../fe-errors/references/api-to-ux.md); do not duplicate the notification in the form |
 
-Render `root` with `role="alert"` ([RHF server errors](https://react-hook-form.com/advanced-usage/server-errors)).
+Render `root` with `role="alert"` ([RHF `setError`](https://react-hook-form.com/docs/useform/seterror)). In a wizard, focus only after the target step mounts; RHF cannot focus an unregistered or disabled input.
 
 ```typescript
 function applyServerErrors(
@@ -30,9 +30,11 @@ function applyServerErrors(
   payload: unknown,
 ) {
   const mapped = mapValidationErrors(payload);
-  Object.entries(mapped.fields).forEach(([name, message], index) => {
+  let shouldFocus = true;
+  Object.entries(mapped.fields).forEach(([name, message]) => {
     if (isFormField(name)) {
-      setError(name, { type: 'server', message }, { shouldFocus: index === 0 });
+      setError(name, { type: 'server', message }, { shouldFocus });
+      shouldFocus = false;
     }
   });
   if (mapped.global) {
@@ -53,7 +55,7 @@ function applyServerErrors(
 
 ## Clear behavior
 
-- Field server errors clear when user edits field (RHF default).
+- Field server errors may clear on successful revalidation; test clear-on-edit with the bound wrapper and validation mode rather than assuming it.
 - `root` clears on next submit attempt.
 
 ## Multi-step

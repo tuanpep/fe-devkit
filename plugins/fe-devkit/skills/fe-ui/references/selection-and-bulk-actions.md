@@ -11,7 +11,7 @@ Tables in enterprise apps often need **multi-select** and **bulk** operations—
 | **None** | Read-only triage; actions per row |
 | **Single selection** | Master–detail workbench |
 | **Multi-select (page)** | Bulk act on current page only |
-| **Multi-select (all matching)** | Explicit “select all N matching filter”—dangerous; requires confirm |
+| **Multi-select (all matching)** | Explicit “select all N matching filter”—dangerous; requires confirm. Implementation at scale (filter + exclusions payload, not an id list): `@fe-performance` [large-tables-and-forms](../../fe-performance/references/large-tables-and-forms.md#3-render-cost) |
 
 Rules:
 
@@ -27,13 +27,16 @@ Rules:
 | **Overflow menu** | Infrequent bulk |
 | **Disabled until selection** | Prevents empty bulk submit |
 
-Show **selection count** (“12 selected”) in toolbar when active.
+Show **selection count** ("12 selected") in toolbar when active.
+
+Export scope (selected / page / all matching) follows the same rule: [export-import-print](export-import-print.md#export).
 
 ## Destructive bulk
 
 - Always confirm with count and consequence.
 - Show **partial failure** summary if API returns per-item errors—do not silent fail.
 - No optimistic remove of all rows before server ack for regulated data.
+- Undo toast vs confirm by reversibility: [keyboard-and-power-use](keyboard-and-power-use.md) § Undo vs confirm.
 
 ## Relation to row actions
 

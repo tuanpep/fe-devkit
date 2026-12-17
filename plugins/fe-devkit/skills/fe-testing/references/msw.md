@@ -16,6 +16,7 @@ Handlers import **same path builders** as production client.
 
 - Response body satisfies **generated API types** — use factories ([fixtures-and-data-builders](fixtures-and-data-builders.md)).
 - Status codes match product: 400 field errors, 403, 404, 500.
+- Spec-derived handlers and drift rules: `@fe-api-contract` [mocks-from-contract](../../fe-api-contract/references/mocks-from-contract.md).
 - Params and body assertions inside handler when testing caller contract:
 
 ```typescript
@@ -51,6 +52,8 @@ server.use(
 
 Restore via `resetHandlers()` — do not leak into next test.
 
+`resetHandlers()` after each test does not isolate overlapping concurrent tests. Avoid concurrent tests that mutate shared handlers, or use MSW's Node [`server.boundary()`](https://mswjs.io/api/setup-server/boundary) to scope overrides to each concurrent test when the installed MSW version and runner support it. Keep the bound repo's normal lifecycle for tests outside those boundaries.
+
 ## Scenarios to cover
 
 | Scenario | Assert in UI |
@@ -61,6 +64,7 @@ Restore via `resetHandlers()` — do not leak into next test.
 | 403 | Permission message ([permissions-ux](../../fe-ui/references/permissions-ux.md)) |
 | 500 | Recoverable error banner + retry if product has it |
 | Mutation success | Invalidated list / toast / redirect per spec |
+| 409/412, delayed response, realtime | Conflict UI, rollback, live update - [fe-data-sync testing](../../fe-data-sync/references/testing.md) |
 
 ## Anti-patterns
 

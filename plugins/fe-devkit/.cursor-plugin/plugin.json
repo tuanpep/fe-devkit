@@ -1,8 +1,8 @@
 {
   "name": "fe-devkit",
   "displayName": "FE DevKit",
-  "version": "0.7.0",
-  "description": "Agent kit for a normal Next.js App Router product app (fe-next) and, when the repo uses them, enterprise slices, admin UX, tests, i18n, security, performance, forms, and Mantine. 14 skills. One repo-binding template per profile.",
+  "version": "0.8.0",
+  "description": "Agent kit for a normal Next.js App Router product app (fe-next), plus enterprise slices, admin UX and redesign, design tokens, architecture, testing, API contracts, data sync, sessions, and upgrades. 22 skills. One repo-binding template per profile.",
   "author": {
     "name": "fe-devkit"
   },
