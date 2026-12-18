@@ -13,7 +13,7 @@ Prefer **user-level** install for generic skills; keep **product bindings** in g
 | [PatternsDev/skills](https://github.com/patternsdev/skills) | Hook / compound / presentational patterns | Whole-repo install |
 | [PyModel/react-frontend-skills](https://github.com/pymodel/react-frontend-skills) | TanStack Query, testing slices | Next 16 / Tailwind 4 defaults on Mantine admin repos |
 | [mantinedev/skills](https://github.com/mantinedev/skills) | Mantine combobox/form recipes | Overrides repo fe-ui / forms binding |
-| Cal.com / Bulletproof React / FSD / TkDodo | Cited in `fe-architecture/references/external-standards-sources.md` | Literal folder copy without binding |
+| Cal.com / Bulletproof React / FSD / TkDodo | Cited in [fe-architecture external-standards](../../fe-architecture/references/external-standards.md#sources) | Literal folder copy without binding |
 | [Next.js project structure](https://nextjs.org/docs/app/getting-started/project-structure) and [server/client boundary](https://nextjs.org/docs/app/guides/server-and-client-boundary) | What may live in `app/`, what crosses `"use client"` | Colocating the studio under one route, or a root layout per pane. `fe-next` principles win |
 | [LangSmith Studio](https://docs.langchain.com/langsmith/studio), n8n, Copilot Studio | Evidence for graph/chat, inspector, and a run dock on one agent | Copying their chrome into `@fe-ui`. Pattern is P8 |
 

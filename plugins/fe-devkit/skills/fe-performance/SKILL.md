@@ -66,9 +66,9 @@ Source: [web.dev vitals](https://web.dev/articles/vitals). Segment **mobile and 
 | RHF subscription scope, field arrays | `@fe-forms` [field-wrappers](../fe-forms/references/field-wrappers.md) |
 | Debounced URL writes | `@fe-url-state` [SKILL](../fe-url-state/SKILL.md) |
 | Query placement, stale rows | `@fe-architecture` [server-state](../fe-architecture/references/server-state.md) |
-| Mantine tree-shaken imports | `@fe-mantine` |
+| Mantine tree-shaken imports | `@fe-components` [mantine-docs](../fe-components/references/mantine-docs.md) |
 | Deep LCP trace (MCP) | User skill `debug-optimize-lcp` + Chrome DevTools MCP ([external-catalog](../fe-kit/references/external-catalog.md)) |
 
 ## Out of scope
 
-CDN/edge cache policy, backend TTFB (platform), marketing/SEO landings, non-React stacks, SDK wiring / PII scrub / source-map upload (`@fe-observability`). When TTFB dominates LCP, record the handoff in binding.
+CDN/edge cache policy, backend TTFB (platform), page UX and SEO of public pages (`@fe-site`, `@fe-seo`; CWV budgets still apply here), non-React stacks, SDK wiring / PII scrub / source-map upload (`@fe-observability`). When TTFB dominates LCP, record the handoff in binding.

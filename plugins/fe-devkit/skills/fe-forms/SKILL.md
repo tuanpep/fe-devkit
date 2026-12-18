@@ -52,7 +52,7 @@ Binding: [repo-binding](../fe-kit/references/repo-binding-template.md#forms-fe-f
 | Topic | Skill |
 | ----- | ----- |
 | Labels, errors, density, wizard UX | `@fe-ui` [forms-validation-ux](../fe-ui/references/forms-validation-ux.md), [multi-step-flows](../fe-ui/references/multi-step-flows.md) |
-| Mantine props / Form API | `@fe-mantine` |
+| Mantine props / Form API | `@fe-components` [mantine-docs](../fe-components/references/mantine-docs.md) |
 | Mutation + Query invalidate | `@fe-architecture` [server-state](../fe-architecture/references/server-state.md) |
 | Form tests | `@fe-testing` [forms-and-mutations](../fe-testing/references/forms-and-mutations.md) |
 | Copy / keys | `@fe-i18n` |

@@ -65,7 +65,7 @@ update URL via binding adapter (replace + debounce for text) →
 
 ## Out of scope
 
-Marketing SEO slugs, server-only cache keys, non-React routers, encoding authorization in the URL (API + normal authz UI).
+Public page slugs and canonicals (`@fe-seo`), server-only cache keys, non-React routers, encoding authorization in the URL (API + normal authz UI).
 
 ## External references
 

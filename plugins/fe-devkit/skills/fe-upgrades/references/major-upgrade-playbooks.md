@@ -56,7 +56,7 @@ Check resolver/adapter package versions and the schema library major (Zod, Yup) 
 
 | Check | Note |
 | ----- | ---- |
-| Docs at the pinned major | Context7 or vendor docs for the **target** major (`@fe-mantine`, antd per [stack-profiles](../../fe-kit/references/stack-profiles.md)) |
+| Docs at the pinned major | Context7 or vendor docs for the **target** major (`@fe-components` [mantine-docs](../../fe-components/references/mantine-docs.md), antd per [stack-profiles](../../fe-kit/references/stack-profiles.md)) |
 | Theming | Token / CSS-variable / style-engine changes affect every screen. Visual diff or Storybook review |
 | Removed components | Wrap in a local adapter first so the swap touches one file |
 | Peer React | UI lib often sets the React ceiling. Check it before planning the React bump |

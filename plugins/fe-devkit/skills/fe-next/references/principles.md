@@ -2,6 +2,8 @@
 
 Placement paths: [placement](placement.md). This file is the product shape for profile `next-app`.
 
+**When this applies.** §1, §2 (shell), §6 and §7 apply to every `next-app` console. The studio workspace parts (§2 panes, §3 island, §4 editor session, §5 run stream) apply only when the binding's **Studio** row names a P8 route. A configuration console without a live graph or run (catalog, forms, settings) follows `@fe-ui` P1–P7 and skips them.
+
 **Product.** A signed-in Next.js console for an agents factory. Operators author an agent (instructions, tools, knowledge, graph), run it, and read the trace. Catalogs, evals, and settings stay ordinary admin screens (`@fe-ui` P1–P7). The studio route is the workspace (`@fe-ui` P8).
 
 **Evidence used to set these rules**

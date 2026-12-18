@@ -6,20 +6,20 @@
 | --- | --- |
 | Route params, cookies, headers | Async server child under Suspense in the page |
 | List filters, sort, page, tab | URL state. `nuqs` parsers in `modules/<feature>/lib/search-params.ts` when `nuqs` is installed; otherwise `@fe-url-state` |
-| Read after hydration | TanStack Query. `queryFn` calls the repo's one fetch helper or a route URL |
+| Read after hydration | TanStack Query when installed, else the binding's server-state cache. The query function calls the repo's one fetch helper or typed client |
 | Unsaved studio draft, undo, open run tokens | Editor session inside the workspace island ([principles](principles.md)). Not Query, not a second copy of the saved agent |
 | Persisted mutation | [Write door](#write-door) |
 
 ## Write door
 
-One path per mutation.
+One path per mutation. Which path depends on the binding's **Backend** row.
 
-| Use | When |
-| --- | --- |
-| `modules/<feature>/actions.ts` | Form submit, revalidate, mutations started from a screen |
-| `app/api/**/route.ts` | Webhooks, downloads, non-React clients, an explicit HTTP API |
+| Backend | Write door | Auth |
+| ------- | ---------- | ---- |
+| `in-app` (default): Next owns data access | `modules/<feature>/actions.ts` for screen mutations; `app/api/**/route.ts` for webhooks, downloads, non-React clients | Each action and route parses with the same Zod schema, checks auth, then performs I/O |
+| `external-api`: a separate API server owns data; Next rewrites or proxies `/api/*` to it | The binding's one typed client (for example a contracts-generated `client.*`). No `actions.ts` that re-implement the API | The API server enforces auth and roles. `proxy.ts` host/origin checks are defense in depth. UI hiding is UX only (`@fe-security` [authorization-ui](../../fe-security/references/authorization-ui.md)) |
 
-Both parse with the same Zod schema, check auth, then perform I/O.
+With `external-api`, a change to what the server sends starts in the shared contract, not in the Next app. Reads use the same client through the binding's server-state cache.
 
 ## TanStack Query
 

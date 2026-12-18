@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "React agent kit for a Next.js App Router console (agents-factory studio), plus enterprise Nx, admin UX and redesign, design tokens, testing, API contracts, data sync, sessions, and upgrades.",
-    "version": "0.8.0",
+    "version": "0.9.0",
     "pluginRoot": "plugins"
   },
   "plugins": [
     {
       "name": "fe-devkit",
       "source": "fe-devkit",
-      "description": "22 skills. Default fe-next for a single Next.js App Router app. Hub fe-kit. Also fe-architecture, fe-ui, fe-ui-review, fe-tokens, fe-components, fe-testing, fe-forms, fe-i18n, fe-security, fe-performance, fe-errors, fe-observability, fe-flags, fe-naming, fe-mantine, fe-url-state, fe-api-contract, fe-data-sync, fe-session, fe-upgrades."
+      "description": "23 skills. Default fe-next for a single Next.js App Router app. Hub fe-kit. Also fe-api-contract, fe-architecture, fe-components, fe-data-sync, fe-errors, fe-flags, fe-forms, fe-i18n, fe-naming, fe-observability, fe-performance, fe-security, fe-seo, fe-session, fe-site, fe-testing, fe-tokens, fe-ui, fe-ui-review, fe-upgrades, fe-url-state."
     }
   ]
 }

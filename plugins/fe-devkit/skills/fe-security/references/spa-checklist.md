@@ -41,7 +41,7 @@ Binding-specific values live in `project-binding`. Detail: topic references link
 
 ## Secrets & config
 
-- [ ] No API keys, shared secrets, or private endpoints in `NX_PUBLIC_*` / Vite public env ([secrets-and-config](secrets-and-config.md))
+- [ ] No API keys, shared secrets, or private endpoints in public env (`NEXT_PUBLIC_*`, `NX_PUBLIC_*`, `VITE_*`) or in props passed to client components ([secrets-and-config](secrets-and-config.md))
 - [ ] Client bundles reviewed when new env vars added
 
 ## Third party & embeds

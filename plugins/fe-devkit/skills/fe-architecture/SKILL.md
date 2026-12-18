@@ -76,7 +76,7 @@ Detail: [agent-workflow](references/agent-workflow.md).
 | Lazy routes / chunks | [code-splitting](references/code-splitting.md) |
 | New dependency, kit deviation, or costly-to-reverse choice (ADR) | [decision-records](references/decision-records.md) |
 | Export, import, download, print | [file-transfer](references/file-transfer.md) — UX `@fe-ui` |
-| Bulletproof / FSD / OSS mapping | [standards-comparison](references/standards-comparison.md), [oss-fe-matrix](references/oss-fe-matrix.md) |
+| Bulletproof / FSD / OSS mapping | [external-standards](references/external-standards.md) |
 
 ## Module public surface
 
@@ -115,4 +115,4 @@ Backend service architecture, full DDD tactical patterns, mandating a global FSD
 | Feature folders + public API | [Bulletproof React structure](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) |
 | Layers and import rule | [Feature-Sliced Design](https://feature-sliced.design/docs/get-started/overview) |
 | Query keys | [TkDodo — Effective React Query](https://tkdodo.eu/blog/) (patterns in server-state doc) |
-| Kit citations | [external-standards-sources](references/external-standards-sources.md) |
+| Kit citations | [external-standards § Sources](references/external-standards.md#sources) |

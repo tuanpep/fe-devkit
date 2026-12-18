@@ -56,7 +56,7 @@ Start with the lockfile, the exact vendor guide, and a passing characterization 
 | Topic | Skill |
 | ----- | ----- |
 | Characterization tests, MSW | `@fe-testing` |
-| Mantine major bumps | `@fe-mantine` |
+| Mantine major bumps | `@fe-components` [mantine-docs](../fe-components/references/mantine-docs.md) |
 | Behavior-change rollout, kill switch | `@fe-flags` [lifecycle](../fe-flags/references/lifecycle.md) |
 | Bundle size after bump | `@fe-performance` [bundle-budgets](../fe-performance/references/bundle-budgets.md) |
 | Nx and MF layout | `@fe-architecture` [nx-and-mf](../fe-architecture/references/nx-and-mf.md) |

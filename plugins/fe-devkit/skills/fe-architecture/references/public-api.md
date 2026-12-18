@@ -21,4 +21,4 @@ Split exports by concern (types vs hooks vs light UI) when one barrel pulls heav
 
 Policies between slices: [feature-boundaries.md](feature-boundaries.md). Smells: [architectural-smells.md](architectural-smells.md).
 
-Direct imports **inside** a feature; barrel **across** slices only ([external-standards-convergence.md](external-standards-convergence.md)).
+Direct imports **inside** a feature; barrel **across** slices only ([external-standards](external-standards.md#convergent-model)).

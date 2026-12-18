@@ -38,7 +38,7 @@ source (seed / DTCG / export)
 | Source | Next to the generate script or in a tokens package | Reviewed like code |
 | Never | `features/**`, `node_modules`, a copy in Storybook only | Storybook imports the same generated output |
 
-CSS variables mode: Ant exposes `cssVar` (`prefix`, `key`) on the theme ([customize-theme](https://ant.design/docs/react/customize-theme)). Mantine sets a variables selector via its provider (`@fe-mantine`). Scope the selector when the app is a micro-frontend remote so it does not leak into the host.
+CSS variables mode: Ant exposes `cssVar` (`prefix`, `key`) on the theme ([customize-theme](https://ant.design/docs/react/customize-theme)). Mantine sets a variables selector via its provider (`@fe-components` [mantine-docs](../../fe-components/references/mantine-docs.md)). Scope the selector when the app is a micro-frontend remote so it does not leak into the host.
 
 ## Dark mode and density
 

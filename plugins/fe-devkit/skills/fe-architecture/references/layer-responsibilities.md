@@ -62,4 +62,4 @@ Only when **≥2 features** in the same module need the artifact — [module-she
 ## Related
 
 - [mental-model.md](mental-model.md)
-- [oss-fe-matrix.md](oss-fe-matrix.md)
+- [external-standards](external-standards.md)

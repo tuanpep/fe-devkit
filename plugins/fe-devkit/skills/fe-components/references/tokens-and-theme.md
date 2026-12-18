@@ -1,6 +1,6 @@
 # Tokens and theme (Mantine)
 
-Visual criteria (color roles, spacing tiers, surfaces) come from `@fe-ui` [visual-foundations](../../fe-ui/references/visual-foundations.md) and [spacing-hierarchy](../../fe-ui/references/spacing-hierarchy.md). This file maps them onto Mantine v7–v9 theme objects. Exact theme keys: verify via `@fe-mantine`.
+Visual criteria (color roles, spacing tiers, surfaces) come from `@fe-ui` [visual-foundations](../../fe-ui/references/visual-foundations.md) and [spacing-hierarchy](../../fe-ui/references/spacing-hierarchy.md). This file maps them onto Mantine v7–v9 theme objects. Exact theme keys: verify via [mantine-docs](mantine-docs.md).
 
 ## Token tiers
 
@@ -20,7 +20,7 @@ Features consume **semantic** tokens and Mantine scale keys from the binding map
 | Generated tokens | If tokens are generated (e.g. from a design-tool export), edit the generator input, not the output |
 | Custom palette | Every `theme.colors` entry is a 10-shade tuple. `colorsTuple('#hex')` builds a flat tuple; use a real scale for colors that need shades |
 | Primary | `primaryColor` names a key in `theme.colors`. `primaryShade` may be `{ light, dark }` |
-| Contrast helper | `autoContrast` / `luminanceThreshold` exist in recent v7+; verify via `@fe-mantine` before relying on them |
+| Contrast helper | `autoContrast` / `luminanceThreshold` exist in recent v7+; verify via [mantine-docs](mantine-docs.md) before relying on them |
 
 ```ts
 export const theme = createTheme({

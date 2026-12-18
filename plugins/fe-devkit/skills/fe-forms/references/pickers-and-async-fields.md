@@ -12,7 +12,7 @@ UX: [forms-validation-ux](../../fe-ui/references/forms-validation-ux.md) § Pick
 | Value display | Label, not raw id — store `{ value, label }` or resolve label from cache |
 | Clear | Clear affordance visible |
 
-Wire through binding `ControlledField` + design-system Select/Combobox (`@fe-mantine` for Mantine APIs).
+Wire through binding `ControlledField` + design-system Select/Combobox (`@fe-components` [mantine-docs](../../fe-components/references/mantine-docs.md) for Mantine APIs).
 
 ## Dependent pickers
 

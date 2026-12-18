@@ -1,6 +1,6 @@
 # Secrets & client config
 
-Anything in the client bundle or `NX_PUBLIC_*` / `VITE_*` is **public**.
+Anything in the client bundle is **public**: `NEXT_PUBLIC_*` (Next.js), `NX_PUBLIC_*` (Nx), `VITE_*` (Vite), and any value passed as a prop to a client component.
 
 ## Never ship in client
 
@@ -16,9 +16,16 @@ Anything in the client bundle or `NX_PUBLIC_*` / `VITE_*` is **public**.
 - Feature toggle **names** — not secret values that unlock server paths (lifecycle → `@fe-flags`)
 - Known API **base URL** for environment
 
+## Next.js (`next-app`)
+
+- `NEXT_PUBLIC_*` values are inlined into the client bundle at build time. Everything else in `process.env` is server-only and must be read only in Server Components, Route Handlers, Server Actions, or `proxy.ts`.
+- Modules that read server env or secrets start with `import 'server-only'`, so a client import fails the build.
+- A server value passed as a prop into a `"use client"` component ships to the browser. Pass ids and labels, not tokens or config objects ([fe-next boundaries](../../fe-next/references/boundaries.md)).
+- Read env through the binding's env module, not scattered `process.env` calls.
+
 ## Build pipeline
 
-- Scan PRs that add new `process.env.NX_PUBLIC` / `import.meta.env` references.
+- Scan PRs that add new public env references (`NEXT_PUBLIC_*`, `process.env.NX_PUBLIC`, `import.meta.env`).
 - Source maps: binding policy for public vs private hosting (maps can leak paths) — upload/scrub → `@fe-observability`.
 
 - Spec-fetch tokens belong in CI secrets: `@fe-api-contract` [contract-sources](../../fe-api-contract/references/contract-sources.md).

@@ -1,6 +1,6 @@
 # UI
 
-Use the installed component library and its default styles. For `@mantine/core`, that is Mantine (`@fe-mantine` for props). For `antd`, map `@fe-ui` patterns to Ant components. Do not introduce the other library.
+Use the installed component library and its default styles. For `@mantine/core`, that is Mantine (`@fe-components` [mantine-docs](../../fe-components/references/mantine-docs.md) for props). For `antd`, map `@fe-ui` patterns to Ant components. Do not introduce the other library.
 
 Feature screens live in `modules/<feature>/components/`. Shared chrome and controls live in `modules/ui/` and accept **plain props only** (strings, numbers, booleans, callbacks). A prop that needs a feature type belongs in the feature.
 

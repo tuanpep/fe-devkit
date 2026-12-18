@@ -59,7 +59,7 @@ Binding: [repo-binding](../fe-kit/references/repo-binding-template.md#i18n-fe-i1
 
 ## Out of scope
 
-TMS vendor workflow (Phrase, Lokalise), professional translation process, backend i18n, SEO hreflang marketing sites. TMS tokens live in env per security policy.
+TMS vendor workflow (Phrase, Lokalise), professional translation process, backend i18n, hreflang and locale URLs for public pages (`@fe-seo` international). TMS tokens live in env per security policy.
 
 ## External SSOT
 

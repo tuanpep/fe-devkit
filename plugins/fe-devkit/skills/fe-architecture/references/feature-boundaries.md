@@ -29,7 +29,7 @@ Only when slices **always** ship together and suffer chronic **illegal** cross-i
 | Navigation | Module `routing/` composes URLs |
 | Global event bus | Avoid — last resort with typed events |
 
-Policies: [public-api](public-api.md), [external-standards-convergence](external-standards-convergence.md).
+Policies: [public-api](public-api.md), [external-standards](external-standards.md#convergent-model).
 
 ## Module `ui/` vs feature `ui/`
 

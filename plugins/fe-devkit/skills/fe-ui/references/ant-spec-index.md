@@ -6,7 +6,7 @@ Start at the [Ant Design spec overview](https://ant.design/docs/spec/overview). 
 
 This file maps **every Ant spec doc** to **local fe-ui references**. **Detailed decisions:** [ant-design-comprehensive-guide](ant-design-comprehensive-guide.md). Do not duplicate vendor prose — read local refs in hard mode; use Ant URLs for gaps.
 
-**Legend:** ✅ mapped · 🔶 partial (summary only) · ⬜ out of scope or Ant-only. Interaction global rules (direct/stay/…) are 🔶 by design—use [ant-global-rules-index](ant-global-rules-index.md) then topic refs.
+**Legend:** ✅ mapped · 🔶 partial (summary only) · ⬜ out of scope or Ant-only. Interaction global rules (direct/stay/…) are 🔶 by design: use the local refs in their table.
 
 ---
 
@@ -15,9 +15,9 @@ This file maps **every Ant spec doc** to **local fe-ui references**. **Detailed 
 | Ant doc | URL | Local ref | Notes |
 | ------- | --- | --------- | ----- |
 | Introduce | [introduce](https://ant.design/docs/spec/introduce) | [ant-design-deep](ant-design-deep.md) | Enterprise patterns, modular reuse |
-| Design values | [values](https://ant.design/docs/spec/values) | [ant-design-deep](ant-design-deep.md), [principles-matrix](principles-matrix.md) (ops criteria) | Natural, Certain, Meaningful, Growing |
+| Design values | [values](https://ant.design/docs/spec/values) | [ant-design-deep](ant-design-deep.md) (§ Values → ship criteria) | Natural, Certain, Meaningful, Growing |
 | Cases | [cases](https://ant.design/docs/spec/cases) | — ⬜ | Portfolio / marketing showcase; **out of fe-ui scope** (enterprise admin). Use Ant URL only for inspiration—not ship criteria |
-| Pattern overview | [overview](https://ant.design/docs/spec/overview) | [pattern-vocabulary](pattern-vocabulary.md), [ant-global-rules-index](ant-global-rules-index.md) | Templates + global rules catalog |
+| Pattern overview | [overview](https://ant.design/docs/spec/overview) | [pattern-vocabulary](pattern-vocabulary.md), this index | Templates + global rules catalog |
 
 ---
 
@@ -62,7 +62,6 @@ This file maps **every Ant spec doc** to **local fe-ui references**. **Detailed 
 | Use Transition | [transition](https://ant.design/docs/spec/transition) | [motion-feedback](motion-feedback.md) | Maintain context; explain what changed |
 | React Immediately | [reaction](https://ant.design/docs/spec/reaction) | [notifications-and-messaging](notifications-and-messaging.md), [search-and-filters](search-and-filters.md) | Instant paired feedback; live suggest/preview |
 
-Consolidated table: [ant-global-rules-index](ant-global-rules-index.md).
 
 ---
 
@@ -157,6 +156,10 @@ When implementing queues ([data-list](https://ant.design/docs/spec/data-list)):
 6. **Empty** + skeleton ([feedback-states](feedback-states.md)).
 
 ---
+
+## File upload and import
+
+Structured import progress and preview: treat as a **bulk job** + **overlay** ([notifications-and-messaging](notifications-and-messaging.md), [overlays-decision-tree](overlays-decision-tree.md), [export-import-print](export-import-print.md)). File types and limits come from the product binding.
 
 ## Agent rules
 

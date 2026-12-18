@@ -25,7 +25,7 @@ Prop design for shared app components built on Mantine v7–v9. Placement of fil
 
 ## Controlled and uncontrolled
 
-Support both only when callers need both. Use `useUncontrolled` from `@mantine/hooks` (verify signature via `@fe-mantine`):
+Support both only when callers need both. Use `useUncontrolled` from `@mantine/hooks` (verify signature via [mantine-docs](mantine-docs.md)):
 
 ```tsx
 const [value, setValue] = useUncontrolled({
@@ -48,8 +48,8 @@ const [value, setValue] = useUncontrolled({
 | ---- | ------- |
 | App wrapper over one Mantine element | Forward the ref to the root. React 19: `ref` as a prop; earlier: `forwardRef` |
 | Caller needs a different element (`a`, router `Link`) | Pass Mantine's `component` prop through rest props; keep the wrapper non-polymorphic in its own types when possible |
-| Generic component breaks TS with `component` (e.g. Next `Link`, typed router links) | `renderRoot={(props) => <Link {...props} href={…} />}` per Mantine polymorphic guide. Verify via `@fe-mantine` |
-| Shared library component that must behave like Mantine (Styles API, theme `extend`, polymorphic types) | Mantine `factory` / `polymorphicFactory` + `useProps` + `useStyles`. Version-sensitive: verify via `@fe-mantine`. Not for ordinary app wrappers |
+| Generic component breaks TS with `component` (e.g. Next `Link`, typed router links) | `renderRoot={(props) => <Link {...props} href={…} />}` per Mantine polymorphic guide. Verify via [mantine-docs](mantine-docs.md) |
+| Shared library component that must behave like Mantine (Styles API, theme `extend`, polymorphic types) | Mantine `factory` / `polymorphicFactory` + `useProps` + `useStyles`. Version-sensitive: verify via [mantine-docs](mantine-docs.md). Not for ordinary app wrappers |
 
 Simple typed props beat generic polymorphic types in app code: fewer type errors, clearer intent.
 

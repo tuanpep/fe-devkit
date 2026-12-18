@@ -376,7 +376,7 @@ Detail: [notifications-and-messaging](notifications-and-messaging.md), [feedback
 | **Transition** | Motion explains change | [motion-feedback](motion-feedback.md) |
 | **Reaction** | Immediate paired feedback | [search-and-filters](search-and-filters.md) |
 
-Table: [ant-global-rules-index](ant-global-rules-index.md).
+Table: [ant-spec-index § Global rules (interaction)](ant-spec-index.md#global-rules-interaction).
 
 ---
 
@@ -438,6 +438,6 @@ The agent studio (P8) is a console pattern, not an Ant research template. Checkl
 
 ---
 
-## 15. Catalog Mantine (sample-admin)
+## 15. Mantine binding example
 
 After pattern and tier decisions: [project-binding-compliance-mantine](examples/project-binding-compliance-mantine.md) for `theme.spacing`, `DataTable`, dialogs, headers.

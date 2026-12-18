@@ -32,7 +32,7 @@ Binding: [repo-binding](../fe-kit/references/repo-binding-template.md#security-f
 | `returnUrl`, `next`, deep link, `navigate(` | [redirects-and-navigation](references/redirects-and-navigation.md) |
 | File input, drag-drop, presigned upload | [uploads-and-downloads](references/uploads-and-downloads.md) |
 | Inline script, analytics tag, `connect-src` | [csp-and-headers](references/csp-and-headers.md) |
-| `NX_PUBLIC_*`, env in bundle | [secrets-and-config](references/secrets-and-config.md) |
+| `NEXT_PUBLIC_*` / `NX_PUBLIC_*` / `VITE_*`, env in bundle, `server-only` | [secrets-and-config](references/secrets-and-config.md) |
 | Flag evaluation / lifecycle | `@fe-flags` (secrets still [secrets-and-config](references/secrets-and-config.md)) |
 | Hide button, route guard, role UI | [authorization-ui](references/authorization-ui.md) |
 | iframe, MF remote, `postMessage`, chat widget | [third-party-and-embeds](references/third-party-and-embeds.md) |

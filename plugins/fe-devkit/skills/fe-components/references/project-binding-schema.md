@@ -1,6 +1,6 @@
 # Project binding schema (`fe-components`)
 
-Repository file: section in `.cursor/skills/project-binding.md` or split path `.cursor/skills/fe-components/references/project-binding.md` ([resolve-binding](../../fe-kit/references/resolve-binding.md)). Mantine version and form stack stay in the [Mantine section](../../fe-kit/references/repo-binding-template.md#mantine-fe-mantine).
+Repository file: section in `.cursor/skills/project-binding.md` or split path `.cursor/skills/fe-components/references/project-binding.md` ([resolve-binding](../../fe-kit/references/resolve-binding.md)). Mantine version and form stack stay in the [Mantine section](../../fe-kit/references/repo-binding-template.md#mantine-version-and-docs-fe-components).
 
 ## Required fields
 

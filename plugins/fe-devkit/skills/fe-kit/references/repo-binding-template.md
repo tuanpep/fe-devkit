@@ -63,7 +63,7 @@ Table/form/dialog components, tokens, verify — [fe-ui project-binding-template
 
 Optional: attach UX scorecard on UI PRs (`@fe-ui-review`).
 
-### Mantine (`fe-mantine`)
+### Mantine version and docs (`fe-components`)
 
 | Field | Notes |
 | ----- | ----- |
@@ -340,3 +340,30 @@ Detail: [fe-tokens schema](../../fe-tokens/references/project-binding-schema.md)
 | Monorepo migrator / MF shared config | Optional: e.g. `nx migrate`, file owning `requiredVersion` ranges |
 
 Detail: [fe-upgrades project-binding-schema](../../fe-upgrades/references/project-binding-schema.md).
+
+## Public site (`fe-site`)
+
+| Field | Notes |
+| ----- | ----- |
+| Site location | `app/(site)/` route group, a separate app path, or `none` |
+| Page types shipped | S1–S9 in use, with routes |
+| Content source | Message catalog, MDX folder, or CMS (preview, revalidation webhook) |
+| Primary CTA | Label and destination |
+| Locale routing | Single locale, or URL prefix for public pages |
+| Consent manager | Tool or component; scripts that wait for consent |
+
+Detail: [fe-site project-binding-schema](../../fe-site/references/project-binding-schema.md).
+
+## SEO (`fe-seo`)
+
+| Field | Notes |
+| ----- | ----- |
+| Site URL env | Feeds `metadataBase`, per environment |
+| Production flag | Switches `robots.ts` allow / disallow |
+| Indexable routes | Indexed groups; everything else `noindex` |
+| Sitemap source | Content folder, CMS, or route list |
+| Locale URLs | Prefix pattern and `x-default` target |
+| OG image approach | Static default, generated per page type |
+| AI crawler policy | Optional: allowed / blocked AI user agents, `llms.txt` |
+
+Detail: [fe-seo project-binding-schema](../../fe-seo/references/project-binding-schema.md).

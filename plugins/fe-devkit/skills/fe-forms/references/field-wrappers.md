@@ -45,7 +45,7 @@ Custom inputs (compliance datetime, entity picker) expose same wrapper API — `
 
 | Stack | Binding |
 | ----- | ------- |
-| Mantine | RHF + `Controller`; `@fe-mantine` for component props |
+| Mantine | RHF + `Controller`; `@fe-components` [mantine-docs](../../fe-components/references/mantine-docs.md) for component props |
 | Ant Design | `Form` + binding may use `Form.Item` + RHF bridge — follow repo example |
 
 See [project-binding-compliance-mantine](../../fe-ui/references/examples/project-binding-compliance-mantine.md) for Mantine form frame + actions pattern.

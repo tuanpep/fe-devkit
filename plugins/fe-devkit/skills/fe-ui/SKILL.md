@@ -14,7 +14,7 @@ description: >-
 
 # fe-ui
 
-**Scope:** signed-in console admin. The intended product is the studio for an agents factory: catalogs around one workspace where an operator shapes an agent and proves it with a run. Not marketing or consumer landings.
+**Scope:** signed-in console admin. The intended product is the studio for an agents factory: catalogs around one workspace where an operator shapes an agent and proves it with a run. Public, signed-out pages (home, landing, pricing, blog, docs) use `@fe-site`.
 
 **Spec:** Ant `docs/spec/*`. Start at Design workflow ([context-to-choices](references/context-to-choices.md)). Values/layout/spacing: [ant-design-deep](references/ant-design-deep.md), [spacing-hierarchy](references/spacing-hierarchy.md). Slugs: [ant-spec-index](references/ant-spec-index.md).
 
@@ -58,12 +58,9 @@ description: >-
 | Active product binding | [project-binding](references/project-binding.md) |
 | Binding template | [project-binding-template](references/project-binding-template.md) |
 | Example binding (Mantine) | [project-binding-compliance-mantine](references/examples/project-binding-compliance-mantine.md) |
-| Ant values → ship criteria | [principles-matrix](references/principles-matrix.md) |
-| Ant Design values and layout | [ant-design-deep](references/ant-design-deep.md) |
-| Ant global rules → local refs | [ant-global-rules-index](references/ant-global-rules-index.md) |
+| Ant values, ship criteria, layout, proximity, navigation | [ant-design-deep](references/ant-design-deep.md) |
 | Terminology | [design-language-glossary](references/design-language-glossary.md) |
-| Ant doc URLs (quick list) | [design-systems-index](references/design-systems-index.md) |
-| Full Ant `docs/spec/*` map | [ant-spec-index](references/ant-spec-index.md) |
+| Ant `docs/spec/*` map, global rules, doc URLs | [ant-spec-index](references/ant-spec-index.md) |
 | Ambiguous Ant decision only | [ant-design-comprehensive-guide](references/ant-design-comprehensive-guide.md) |
 
 ## Spacing tiers (Ant proximity)
@@ -98,9 +95,8 @@ Still ambiguous after those steps → [ant-design-comprehensive-guide](reference
 
 | Need | Open | Skip |
 | ---- | ---- | ---- |
-| Find the local ref for an Ant spec page | [ant-spec-index](references/ant-spec-index.md) (SSOT map) | design-systems-index, ant-global-rules-index (subsets of it) |
-| Ship criteria from Ant's four values | [principles-matrix](references/principles-matrix.md) | — |
-| Ant reasoning behind layout, proximity, navigation | [ant-design-deep](references/ant-design-deep.md) | — |
+| Find the local ref for an Ant spec page or global rule | [ant-spec-index](references/ant-spec-index.md) | — |
+| Ship criteria, or Ant reasoning behind layout, proximity, navigation | [ant-design-deep](references/ant-design-deep.md) | — |
 | A decision still ambiguous after the workflow | [ant-design-comprehensive-guide](references/ant-design-comprehensive-guide.md) (long; read one section) | Reading it end to end |
 
 ## Eight convergent principles
@@ -116,7 +112,7 @@ Still ambiguous after those steps → [ant-design-comprehensive-guide](reference
 | 7 | **Accessibility** | Keyboard, labels, contrast, status not by color alone |
 | 8 | **Restraint** | No hint/help that the task does not need. Drop chrome that does not serve the task. Space/border over shadow cards |
 
-Ant values: [ant-design-deep](references/ant-design-deep.md), [principles-matrix](references/principles-matrix.md).
+Ant values and ship criteria: [ant-design-deep](references/ant-design-deep.md).
 
 ## Agent rules
 
@@ -130,7 +126,7 @@ Ant values: [ant-design-deep](references/ant-design-deep.md), [principles-matrix
 
 ## Cross-skill and out of scope
 
-`@fe-ui-review` audits existing screens. `@fe-tokens` owns the token system that implements these roles (source, naming, generate, lint, Storybook states). `@fe-forms`, `@fe-url-state`, `@fe-errors` implement form state, shareable list state, and error recovery. `@fe-components` implements Mantine wrappers, styling and theme consumption. This skill owns UX criteria, not component APIs, product policy, or marketing pages.
+`@fe-ui-review` audits existing screens. `@fe-tokens` owns the token system that implements these roles (source, naming, generate, lint, Storybook states). `@fe-forms`, `@fe-url-state`, `@fe-errors` implement form state, shareable list state, and error recovery. `@fe-components` implements Mantine wrappers, styling and theme consumption. This skill owns UX criteria, not component APIs, product policy, or public site pages (`@fe-site`, `@fe-seo`).
 
 ## Quick anti-patterns
 

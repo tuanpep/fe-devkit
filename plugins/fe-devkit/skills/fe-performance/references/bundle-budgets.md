@@ -19,7 +19,7 @@ Numbers are **repo-specific** — start from median + buffer ([measurement-workf
 | -------- | ------ |
 | Route lazy targets `features/.../ui/*Page` | Never lazy barrel `index.ts` |
 | In-page lazy | Charts, rich text, PDF, map — second boundary |
-| Design system imports | Per-component paths per `@fe-mantine` / binding |
+| Design system imports | Per-component paths per `@fe-components` [mantine-docs](../../fe-components/references/mantine-docs.md) / binding |
 | Dates & i18n | One library policy; locale chunks async if large |
 | Lodash / utilities | Import single functions, not whole package |
 | Icons | Subset or generated sprite — avoid importing entire icon set in shell |

@@ -2,10 +2,11 @@
 name: fe-kit
 description: >-
   Hub for FE DevKit. Routes the Next.js agents-factory console to fe-next, and
-  enterprise or other React apps through fe-architecture, fe-ui, fe-ui-review,
-  fe-testing, fe-forms, fe-i18n, fe-security, fe-performance, fe-errors,
-  fe-observability, fe-flags, fe-naming, fe-mantine, fe-components, fe-url-state,
-  fe-api-contract, fe-data-sync, fe-session, fe-tokens, fe-upgrades. Resolves
+  enterprise or other React apps through fe-api-contract, fe-architecture,
+  fe-components, fe-data-sync, fe-errors, fe-flags, fe-forms, fe-i18n,
+  fe-naming, fe-observability, fe-performance, fe-security, fe-seo,
+  fe-session, fe-site, fe-testing, fe-tokens, fe-ui, fe-ui-review,
+  fe-upgrades, fe-url-state. Resolves
   repo-binding before UI work.
 ---
 
@@ -24,6 +25,8 @@ Catalog, coverage, out of scope: [kit-catalog](references/kit-catalog.md). Exter
 | Task | Skill | Entry if not task table |
 | ---- | ----- | ----------------------- |
 | Next.js App Router placement (`next` and no `nx`) | `@fe-next` | `SKILL.md` → [principles](../fe-next/references/principles.md), then the task table |
+| Public website UX: home, landing, pricing, blog, docs, signup, mobile-first layout, reading type, images, conversion | `@fe-site` | Workflow; [page-types](../fe-site/references/page-types.md) |
+| Titles, canonicals, sitemaps, robots, social cards, JSON-LD, hreflang, AI search | `@fe-seo` | Workflow for a new public page |
 | Studio / console workspace UX | `@fe-ui` | [page-templates](../fe-ui/references/page-templates.md) § P8, [navigation-admin-ia](../fe-ui/references/navigation-admin-ia.md) |
 | Structure, queries, Nx, MF | `@fe-architecture` | `SKILL.md` → task table. Skip when profile is `next-app` |
 | Task-UI / admin screen UX (implement) | `@fe-ui` | Design workflow (`context-to-choices`). Map components from binding (Mantine or Ant), not from an Ant import |
@@ -47,7 +50,7 @@ Catalog, coverage, out of scope: [kit-catalog](references/kit-catalog.md). Exter
 | Boundaries, chunk recovery, API→UX | `@fe-errors` | |
 | Error reporting, RUM emit, release tags | `@fe-observability` | |
 | Feature flags | `@fe-flags` | |
-| Mantine API lookup | `@fe-mantine` | version + docs workflow |
+| Mantine API lookup | `@fe-components` | `references/mantine-docs.md` |
 | Mantine wrapper APIs, theme consumption, styling, dark mode | `@fe-components` | |
 | Git branches, commits, PRs | Repository Git policy / `AGENTS.md` | |
 | URL search params, list filters | `@fe-url-state` | |

@@ -6,7 +6,7 @@ The default target is a **normal Next.js App Router product app**: thin `app/` r
 
 **Hub:** `@fe-kit` · **Next.js placement:** `@fe-next` · [kit catalog](plugins/fe-devkit/skills/fe-kit/references/kit-catalog.md)
 
-**22 skills**, aligned with **dx-fe-devkit v0.8.0** while keeping the Next.js App Router default (`fe-next`): architecture, design language (`fe-ui`, `fe-ui-review`, `fe-tokens`), testing, forms, i18n, security, performance, errors, observability, flags, naming, Mantine components, URL state, API contracts, data sync, sessions, and upgrades.
+**23 skills** around the Next.js App Router default (`fe-next`): architecture, design language (`fe-ui`, `fe-ui-review`, `fe-tokens`), public website UX and SEO (`fe-site`, `fe-seo`), testing, forms, i18n, security, performance, errors, observability, flags, naming, Mantine components, URL state, API contracts, data sync, sessions, and upgrades.
 
 ## Use on a Next.js repo
 
@@ -24,7 +24,7 @@ Agents then keep pages thin and put screens in `modules/`. They do not add `src/
 plugins/fe-devkit/
 ├── .cursor-plugin/plugin.json
 ├── skills/          fe-next is the Next.js profile
-├── rules/ · commands/ · mcp.json
+├── rules/ · commands/ · mcp.json (Mantine MCP, pinned)
 └── templates/repo-bootstrap/project-binding.next-app.md
 ```
 
@@ -47,5 +47,13 @@ After import, **Refresh** the marketplace if needed, then install **fe-devkit** 
 ```
 
 Then **Developer: Reload Window** → enable **fe-devkit** in **Customize → Plugins**.
+
+## Checks
+
+```bash
+node scripts/check.mjs
+```
+
+Validates skill front matter, hub routing, versions, pinned MCP packages, and every relative link and anchor. CI runs it on each push and pull request. After adding or removing a skill, run `node scripts/check.mjs --fix` to regenerate the skill count and lists.
 
 MIT — [LICENSE](LICENSE)

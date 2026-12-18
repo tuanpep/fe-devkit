@@ -55,7 +55,7 @@ For a contrast fix, locate the bound token source and record the failing pair. A
 | ----- | ----- |
 | Role criteria, text steps, contrast ratios, dark rules | `@fe-ui` [color-and-contrast](../fe-ui/references/color-and-contrast.md), [visual-foundations](../fe-ui/references/visual-foundations.md), [spacing-hierarchy](../fe-ui/references/spacing-hierarchy.md) |
 | Theme scorecard rows | `@fe-ui` [design-review-scorecard](../fe-ui/references/design-review-scorecard.md) |
-| Mantine provider, `createTheme`, CSS variable selector | `@fe-mantine` |
+| Mantine provider, `createTheme`, CSS variable selector | `@fe-components` [tokens-and-theme](../fe-components/references/tokens-and-theme.md) |
 | Visual baselines, deterministic rendering | `@fe-testing` [visual-regression](../fe-testing/references/visual-regression.md) |
 | Axe and keyboard checks | `@fe-testing` [accessibility-testing](../fe-testing/references/accessibility-testing.md) |
 | Storybook stays out of the app bundle | `@fe-performance` [bundle-budgets](../fe-performance/references/bundle-budgets.md) |

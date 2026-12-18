@@ -2,7 +2,9 @@
 
 Copy to `.cursor/skills/project-binding.md` in a **single Next.js App Router repo**.
 
-Profile: `next-app`.
+Profile: `next-app`. FE DevKit: `0.9.0`.
+
+In a monorepo, copy it to the app's own folder instead (`apps/<app>/.cursor/skills/project-binding.md`) and scope it to that app.
 
 Replace any row the repo does not use. Do not add Nx, `src/`, or `features/<slice>/{api,data,domain,ui}` to match the enterprise profile.
 
@@ -15,7 +17,8 @@ Replace any row the repo does not use. Do not add Nx, `src/`, or `features/<slic
 | Feature modules | `modules/<feature>/` |
 | Feature UI | `modules/<feature>/components/` |
 | Feature logic | `modules/<feature>/lib/` |
-| Feature writes | `modules/<feature>/actions.ts` |
+| Backend | `in-app` (Next owns data access) or `external-api` (separate API server behind `/api`) |
+| Feature writes | `modules/<feature>/actions.ts` (`in-app`) or the one typed API client (`external-api`) |
 | Shared presentational UI | `modules/ui/components/` (plain props only) |
 | Feature-agnostic code | `lib/` (i18n, query client, env) |
 | Copy | `messages/<locale>.json` |
@@ -25,7 +28,8 @@ Replace any row the repo does not use. Do not add Nx, `src/`, or `features/<slic
 | Env module | the one file the repo already has (`app/env.ts` or `lib/env.ts`) |
 | Import alias | `@/` |
 | Do not add | `src/`, `pages/`, `packages/`, root `components/`, `hooks/`, `services/`, `middleware.ts` on Next.js 16+ |
-| Product | Agents-factory console. Shape: `fe-next` `references/principles.md`. Studio screen: `fe-ui` P8 |
+| Product | Agents-factory console. Shape: `fe-next` `references/principles.md` |
+| Studio | P8 route (for example `app/(console)/agents/[agentId]/page.tsx`, graph or chat mode), or `none` for a configuration console without a live run |
 
 ## Commands
 
@@ -54,7 +58,7 @@ If a script is missing, use the script the repo already has. Do not invent one.
 | PR merge method | squash |
 | Protected branches | default branch |
 
-## UI (`fe-ui` + `fe-mantine` or Ant)
+## UI (`fe-ui` + `fe-components` or Ant)
 
 | Field | Value |
 | ----- | ----- |
@@ -118,3 +122,20 @@ If a script is missing, use the script the repo already has. Do not invent one.
 | Auth | the repo's session module; pages do not receive tokens |
 | Redirect params | same-origin relative paths only (`next`, `returnUrl`) |
 | Env | validated module; no `NEXT_PUBLIC_` secrets |
+
+## Public site (`fe-site`, `fe-seo`)
+
+Set `Site location` to `none` when the app has no signed-out pages; then leave the other rows out.
+
+| Field | Value |
+| ----- | ----- |
+| Site location | `none`, or `app/(site)/` with its own `layout.tsx` (no console shell) |
+| Rendering | static; no `cookies()` / `headers()` in the site group |
+| Site chrome | `app/(site)/_components/` (header, footer, mobile menu) |
+| Site modules | content nouns: `modules/marketing` (home, features, sections), `modules/blog`, `modules/pricing`, `modules/leads`; one loader per content type in `lib/` |
+| Content source | `messages/<locale>.json` (module namespaces); long-form in `content/` (MDX) or the CMS named here |
+| Locale routing | single locale, or `app/(site)/[locale]/` when the site ships several locales (exception to the cookie rule above) |
+| Site URL env | `SITE_URL` (feeds `metadataBase`) |
+| Indexing | `(site)` indexed; `(console)` layout sends `noindex`; `robots.ts` disallows all outside production |
+| OG images | `app/opengraph-image.png` default; generated per page type where useful |
+| Consent | component or tool that gates analytics and third-party scripts |

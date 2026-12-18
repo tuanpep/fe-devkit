@@ -64,7 +64,7 @@ The binding selects the tiers ([repo-binding § Testing](../../fe-kit/references
 | B · Workbench stories | Storybook (or equivalent) story per wrapper state | Shared wrapper or state coverage; binding names the workbench |
 | C · Visual regression | Automated diff against baselines ([visual-regression](../../fe-testing/references/visual-regression.md)) | Only when binding defines command **and** baseline policy |
 
-**States per screen (tier A):** default, loading, global vs filtered empty, error, permission-denied, narrow width, dark scheme (if shipped), forced colors (when shipped/bound), RTL (if shipped), 200% zoom and 320 CSS px reflow (browser zoom / viewport, not `deviceScaleFactor`) (content pages; tables/grids exempt). Per-wrapper/component story states (tier B): [visual-regression § Storybook](../../fe-testing/references/visual-regression.md#storybook-as-the-state-matrix). Skip a state that does not apply and record it as **—**. Binding may narrow the list.
+**States per screen (tier A):** default, loading, global vs filtered empty, error, permission-denied, narrow width, dark scheme (if shipped), forced colors (when shipped/bound), RTL (if shipped), 200% zoom and 320 CSS px reflow (browser zoom / viewport, not `deviceScaleFactor`) (content pages; tables/grids exempt). Per-wrapper/component story states (tier B): [storybook-contract § Stories required](../../fe-tokens/references/storybook-contract.md#stories-required). Skip a state that does not apply and record it as **—**. Binding may narrow the list.
 
 | Rule | Detail |
 | ---- | ------ |

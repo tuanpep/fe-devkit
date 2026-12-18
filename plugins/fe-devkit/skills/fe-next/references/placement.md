@@ -10,6 +10,8 @@ New code?
 ├─ User-visible copy → messages/<locale>.json (every shipped locale)
 ├─ Catalog screen (list, form, settings) → modules/<feature>/components/  ("use client" on that screen)
 ├─ Studio workspace → modules/<feature>/components/  (one client island; [principles](principles.md))
+├─ Public site page or section → app/(site)/ + content-noun module (`@fe-site` [site-architecture](../../fe-site/references/site-architecture.md))
+├─ Site-only chrome (header, footer) → app/(site)/_components/
 ├─ Pure rules, parsers, schemas, fixtures → modules/<feature>/lib/
 ├─ Server mutation for that feature → modules/<feature>/actions.ts
 ├─ Shared UI with plain props only → modules/ui/components/
@@ -29,6 +31,7 @@ app/        → modules/*, lib/*
 feature     → own lib, modules/ui, lib/*     (not another feature)
 modules/ui  → lib/*                          (not features, not app/)
 lib/        → not modules/*, not app/
+site module ↔ console module: never      (share through modules/ui and lib/)
 ```
 
 Inside a feature, use relative imports. Across `app/`, `modules/`, and `lib/`, use the repo alias (`@/` unless binding says otherwise).
@@ -37,7 +40,7 @@ Do not add `index.ts` barrels under `modules/` unless that folder already has on
 
 ## Never add
 
-`src/`, `pages/` (Pages Router), `packages/`, `common/`, `shared/`, root `components/`, root `hooks/`, root `actions/`, `middleware.ts` on Next.js 16+ (use root `proxy.ts` only when the app needs request interception), a `[locale]` segment when binding uses a locale cookie, a second HTTP client, a second `QueryClient`, or an app-wide store (Redux, Zustand). A feature-local editor session is allowed only as [principles](principles.md) describes.
+`src/`, `pages/` (Pages Router), `packages/`, `common/`, `shared/`, root `components/`, root `hooks/`, root `actions/`, `middleware.ts` on Next.js 16+ (use root `proxy.ts` only when the app needs request interception), a `[locale]` segment when binding uses a locale cookie (exception: a public site group that ships several locales, see `@fe-site` [placement-next](../../fe-site/references/placement-next.md#locales)), a second HTTP client, a second `QueryClient`, or an app-wide store (Redux, Zustand). A feature-local editor session is allowed only as [principles](principles.md) describes.
 
 Feature folders are kebab-case and name the product capability (`modules/profile/`), not the URL word when they differ. Dynamic segments name the id (`[projectId]`, `[profileId]`).
 

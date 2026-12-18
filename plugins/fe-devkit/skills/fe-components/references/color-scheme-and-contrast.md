@@ -1,6 +1,6 @@
 # Color scheme and contrast (Mantine)
 
-Criteria: `@fe-ui` [visual-foundations § dark/themes](../../fe-ui/references/visual-foundations.md#dark--themes) (three surface layers, semantic roles) and [accessibility-wcag](../../fe-ui/references/accessibility-wcag.md) (contrast, forced colors, focus). This file is the Mantine v7–v9 implementation. Prop names: verify via `@fe-mantine`.
+Criteria: `@fe-ui` [visual-foundations § dark/themes](../../fe-ui/references/visual-foundations.md#dark--themes) (three surface layers, semantic roles) and [accessibility-wcag](../../fe-ui/references/accessibility-wcag.md) (contrast, forced colors, focus). This file is the Mantine v7–v9 implementation. Prop names: verify via [mantine-docs](mantine-docs.md).
 
 ## Setup
 
@@ -14,9 +14,9 @@ Criteria: `@fe-ui` [visual-foundations § dark/themes](../../fe-ui/references/vi
 | Attribute | Mantine sets `data-mantine-color-scheme` on the element returned by `MantineProvider` `getRootElement` (default `document.documentElement`, i.e. `<html>`). CSS reacts to it |
 | Scheme vars | Resolver `light`/`dark` maps are emitted as `${cssVariablesSelector}[data-mantine-color-scheme="dark"]` — they apply only when the attribute sits **on** the `cssVariablesSelector` element |
 
-**Scoped provider rule** (`cssVariablesSelector` other than `:root`, e.g. an MF scope class): either set `getRootElement` to return the scope element, or do not rely on `cssVariablesResolver` `light`/`dark` maps there — use `light-dark()` / `@mixin dark` (they match any descendant of the attributed element, so they still work with `<html>`). Verify via `@fe-mantine`.
+**Scoped provider rule** (`cssVariablesSelector` other than `:root`, e.g. an MF scope class): either set `getRootElement` to return the scope element, or do not rely on `cssVariablesResolver` `light`/`dark` maps there — use `light-dark()` / `@mixin dark` (they match any descendant of the attributed element, so they still work with `<html>`). Verify via [mantine-docs](mantine-docs.md).
 
-Option 1 caveats: the attribute leaves `<html>`, so portaled content outside the scope (e.g. a sibling portal root) loses resolver `light`/`dark` vars **and** `@mixin dark` / `light-dark()` rules — render portals inside the scope (theme-level `Portal` defaults or component `portalProps` target; verify props via `@fe-mantine`) or mirror the attribute onto the portal root. `ColorSchemeScript` only sets `<html>`, so set the attribute on the scope element before first paint, or accept option 2.
+Option 1 caveats: the attribute leaves `<html>`, so portaled content outside the scope (e.g. a sibling portal root) loses resolver `light`/`dark` vars **and** `@mixin dark` / `light-dark()` rules — render portals inside the scope (theme-level `Portal` defaults or component `portalProps` target; verify props via [mantine-docs](mantine-docs.md)) or mirror the attribute onto the portal root. `ColorSchemeScript` only sets `<html>`, so set the attribute on the scope element before first paint, or accept option 2.
 
 ## Styling per scheme
 
@@ -65,7 +65,7 @@ Features use the role var, never a scheme branch.
 | ---- | ------ |
 | Both schemes | 4.5:1 body text, 3:1 large text and UI parts, in light **and** dark (if shipped) |
 | Filled colors | Check text on `filled` variants per palette; `autoContrast` (recent v7+) helps but verify the result |
-| `light` variant (v9) | v9 changed `light` variant colors to solid values (`v8CssVariablesResolver` restores the old ones). Re-check contrast after a v8 → v9 upgrade or resolver change. Verify via `@fe-mantine` |
+| `light` variant (v9) | v9 changed `light` variant colors to solid values (`v8CssVariablesResolver` restores the old ones). Re-check contrast after a v8 → v9 upgrade or resolver change. Verify via [mantine-docs](mantine-docs.md) |
 | Status | Color plus text or icon; never color alone |
 | Disabled | Still legible enough to identify; no contrast requirement, but not invisible in dark |
 

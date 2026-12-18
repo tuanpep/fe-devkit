@@ -52,7 +52,7 @@ domain   →  same-feature domain only
 
 **Forbidden:** `domain` → React / query hooks / HTTP client; `ui` → raw HTTP; feature A → feature B **private** paths; module A → module B internals; feature → app route wiring.
 
-See [public-api.md](public-api.md), [external-standards-convergence.md](external-standards-convergence.md) §4.
+See [public-api.md](public-api.md), [external-standards § Convergent model](external-standards.md#convergent-model).
 
 ## Ten rules (review)
 
@@ -81,6 +81,5 @@ Conceptual FSD checks (no Steiger required): no upward layer imports; no feature
 ## Related
 
 - [agent-workflow.md](agent-workflow.md)
-- [standards-comparison.md](standards-comparison.md)
+- [external-standards.md](external-standards.md)
 - [layout.md](layout.md)
-- [oss-fe-matrix.md](oss-fe-matrix.md)

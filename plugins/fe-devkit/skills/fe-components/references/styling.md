@@ -1,6 +1,6 @@
 # Styling (Mantine v7–v9)
 
-CSS modules + Styles API. No runtime CSS-in-JS. Selector names and props per component: verify via `@fe-mantine`.
+CSS modules + Styles API. No runtime CSS-in-JS. Selector names and props per component: verify via [mantine-docs](mantine-docs.md).
 
 ## Level ladder
 
